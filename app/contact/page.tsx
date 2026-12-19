@@ -1,0 +1,1 @@
+export default function Contact(){return <div className="mx-auto max-w-4xl px-5 py-24"><p className="eyebrow">GET IN TOUCH</p><h1 className="heading">Let’s start a conversation.</h1><p className="mt-8 max-w-2xl text-lg leading-9 text-muted">Have a question about CaterNest? Our contact channels are being prepared. Please check back soon.</p></div>}
