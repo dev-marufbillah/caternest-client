@@ -1,0 +1,9 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {Logo} from './logo';
+export function HomeLoader(){
+ const [count,setCount]=useState<number|null>(null);
+ useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(localStorage.getItem('caternest-home-seen'))return;localStorage.setItem('caternest-home-seen','1')}catch{return} const start=performance.now();let frame=0;const tick=(now:number)=>{const value=Math.min(100,Math.floor((now-start)/12));setCount(value);if(value<100)frame=requestAnimationFrame(tick);else setTimeout(()=>setCount(null),100)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[]);
+ if(count===null)return null;
+ return <div className="home-loader" aria-hidden="true"><Logo light/><span>{String(count).padStart(2,'0')}<small>%</small></span><div className="home-loader-line"><i style={{width:`${count}%`}}/></div></div>
+}

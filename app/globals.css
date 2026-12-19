@@ -9,3 +9,101 @@ body { margin: 0; background: #FBF6EC; color: #1B1B1B; font-family: Arial, sans-
 a:focus-visible, button:focus-visible { outline: 3px solid #C8442F; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @layer components { .eyebrow { @apply text-xs font-bold uppercase tracking-[.2em] text-chili; } .heading { @apply mt-4 font-display text-4xl tracking-tight text-olive md:text-5xl; } }
+
+/* The editorial home is intentionally scoped; all inner pages keep their light theme. */
+@font-face { font-family: 'Playfair Home'; src: url('/fonts/playfair-regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Playfair Home'; src: url('/fonts/playfair-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+.footer-home-signoff { display:none; }
+body:has(.home-page) { background:#0E1A13; }
+body:has(.home-page) > header { background:#14261C; border-color:rgba(251,246,236,.16); color:#FBF6EC; }
+body:has(.home-page) > header > div > a,
+body:has(.home-page) > header nav:not([aria-label="Mobile navigation"]),
+body:has(.home-page) > header > div > div > a { color:#FBF6EC; }
+body:has(.home-page) > header > div > div > a.rounded-full,
+body:has(.home-page) > header > div > div > button.rounded-full { background:#E8A33D; color:#0E1A13; }
+body:has(.home-page) > header summary { color:#FBF6EC; border-color:rgba(251,246,236,.45); }
+body:has(.home-page) > footer { background:#0E1A13; }
+body:has(.home-page) .footer-default-signoff { display:none; }
+body:has(.home-page) .footer-home-signoff { display:inline-flex; align-items:center; gap:18px; }
+.footer-x { display:inline-flex; color:#FBF6EC; }
+.home-page { color:#FBF6EC; background:#14261C; overflow:hidden; }
+.home-page a:focus-visible,.home-page button:focus-visible { outline-color:#FBF6EC; }
+.home-page h1,.home-page h2,.home-page h3 { font-family:'Playfair Home',Georgia,serif; font-weight:400; }
+.home-page h1,.home-page h2,.home-page h3,.home-page p { margin:0; }
+.home-page h1,.home-page h2 { letter-spacing:-.045em; line-height:1.08; }
+.home-page h2 { font-size:clamp(2.7rem,5.3vw,5.4rem); }
+.home-page h1 em,.home-page h2 em { color:#E8A33D; font-weight:400; }
+.home-wrap { max-width:1440px; margin:0 auto; padding-left:clamp(20px,5.5vw,80px); padding-right:clamp(20px,5.5vw,80px); }
+.home-section { padding:clamp(80px,9vw,140px) 0; }
+.home-kicker { font-family:Arial,sans-serif; color:#FBF6EC; font-size:11px; font-weight:700; letter-spacing:.16em; line-height:1.5; text-transform:uppercase; }
+.home-hero { background:#14261C; }
+.home-hero-grid { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:6%; padding-top:70px; padding-bottom:65px; min-height:690px; }
+.home-hero h1 { font-size:clamp(3.6rem,6.8vw,7.2rem); margin-top:30px; }
+.home-hero-description,.home-intro,.home-aside { color:#e0dfd4; font-size:15px; line-height:1.85; }
+.home-hero-description { max-width:410px; margin-top:28px!important; }
+.home-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:33px; }
+.home-button { display:inline-flex; min-height:54px; align-items:center; justify-content:center; gap:28px; border:1px solid #E8A33D; border-radius:100px; padding:15px 23px; background:#E8A33D; color:#0E1A13; font-size:12px; font-weight:700; transition:background .2s,color .2s; }
+.home-button:hover { background:#f5be68; }
+.home-button-outline { background:transparent; color:#FBF6EC; border-color:rgba(251,246,236,.55); }
+.home-button-outline:hover { color:#0E1A13; background:#FBF6EC; }
+.home-scroll { display:inline-flex; align-items:center; gap:20px; margin-top:56px; font-size:10px; font-weight:700; letter-spacing:.15em; }
+.home-scroll span { font-size:19px; }
+.home-hero-art { position:relative; padding:32px; }
+.home-hero-art:before { content:''; position:absolute; inset:0; border:1px solid rgba(251,246,236,.17); border-radius:50% 50% 16px 16px; }
+.home-art-caption,.home-art-side { position:absolute; z-index:2; font-size:9px; letter-spacing:.14em; font-weight:700; }
+.home-art-caption { top:0; right:10px; transform:translateY(-20px); }
+.home-art-side { right:0; bottom:20px; writing-mode:vertical-rl; }
+.home-hero-bottom { display:flex; justify-content:space-between; padding-bottom:22px; font-size:9px; font-weight:700; letter-spacing:.14em; color:#e0dfd4; }
+.home-ticker { background:#E8A33D; color:#0E1A13; overflow:hidden; padding:17px 0; }
+.home-ticker-track { display:flex; width:max-content; animation:home-ticker 38s linear infinite; }
+.home-ticker:hover .home-ticker-track,.home-ticker:focus-within .home-ticker-track { animation-play-state:paused; }
+.home-ticker-group { display:flex; flex-shrink:0; }
+.home-ticker-group span { display:flex; align-items:center; white-space:nowrap; font:italic 27px 'Playfair Home',Georgia,serif; }
+.home-ticker-group b { font:normal 16px Arial,sans-serif; margin:0 35px; }
+@keyframes home-ticker { to { transform:translateX(-50%); } }
+.home-featured,.home-occasions,.home-reasons { background:#0E1A13; }
+.home-how,.home-timeline,.home-reviews { background:#14261C; }
+.home-section-top { display:flex; justify-content:space-between; gap:35px; align-items:end; }
+.home-section-top h2,.home-occasion-layout h2,.home-partner h2 { margin-top:20px; }
+.home-text-link { white-space:nowrap; padding-bottom:8px; border-bottom:1px solid rgba(251,246,236,.6); font-size:13px; font-weight:700; }
+.home-text-link span { margin-left:28px; font-size:17px; }
+.home-intro { margin-top:22px!important; max-width:440px; }
+.home-aside { max-width:310px; }
+.home-filters { display:flex; flex-wrap:wrap; gap:8px; margin:38px 0 26px; }
+.home-filters button { color:#FBF6EC; background:transparent; border:1px solid rgba(251,246,236,.35); border-radius:50px; padding:10px 15px; font-size:12px; }
+.home-filters button[aria-pressed=true] { background:#FBF6EC; color:#0E1A13; border-color:#FBF6EC; }
+.home-filters button span { opacity:.8; margin-left:8px; }
+.home-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.home-package { display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(251,246,236,.16); border-radius:16px; background:#1c3022; color:#FBF6EC; min-width:0; }
+.home-package-image { position:relative; display:flex; align-items:center; justify-content:center; height:240px; background:#334b37; overflow:hidden; }
+.home-package-image-1 { background:#675338; }.home-package-image-2 { background:#3d4a36; }
+.home-package-image img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }.home-package:hover img { transform:scale(1.03); }
+.home-food-mark { font:normal 95px Georgia,serif; color:#f3e8cf; opacity:.55; }
+.home-package-number { position:absolute; bottom:16px; left:20px; font-size:9px; letter-spacing:.13em; font-weight:700; color:#fff; }
+.home-package-body { display:flex; flex:1; flex-direction:column; justify-content:space-between; padding:24px; min-height:215px; }
+.home-card-label { font-size:10px; letter-spacing:.14em; font-weight:700; color:#e2e3d8; }.home-package h3 { font-size:26px; margin-top:10px; }
+.home-package-description { color:#e0dfd4; margin-top:10px!important; font-size:13px; line-height:1.65; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.home-package-bottom { display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(251,246,236,.2); margin-top:25px; padding-top:18px; font-size:12px; }.home-package-bottom strong { font-size:18px; }.home-package-bottom>span:last-child { font-size:22px; }
+.home-skeleton { min-height:455px; background:#1c3022; }.home-empty { padding:40px 0; color:#e0dfd4; }
+.home-steps,.home-time-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:50px; }
+.home-step,.home-time-card,.home-reason { display:flex; flex-direction:column; justify-content:space-between; min-height:225px; border:1px solid rgba(251,246,236,.22); border-radius:16px; padding:24px; }
+.home-step-top,.home-reason-top { display:flex; justify-content:space-between; align-items:start; font-size:12px; color:#e0dfd4; }.home-step h3,.home-reason h3,.home-time-card h3 { font-size:22px; }.home-step p,.home-reason p,.home-time-card p { margin-top:10px; font-size:13px; line-height:1.7; color:#e0dfd4; }
+.home-occasion-layout { display:grid; grid-template-columns:1fr 1fr; gap:10%; align-items:center; }.home-occasion-image { margin:36px 0 0; max-width:530px; }.home-occasion-image img { display:block; width:100%; aspect-ratio:1.7; object-fit:cover; border-radius:16px; }.home-occasion-image figcaption { margin-top:8px; font-size:11px; color:#d7d9cd; }.home-occasion-image a { text-decoration:underline; }
+.home-occasion-list a { display:grid; grid-template-columns:45px 1fr 30px; align-items:center; gap:12px; padding:22px 0; border-bottom:1px solid rgba(251,246,236,.25); font:normal clamp(24px,3vw,38px) 'Playfair Home',Georgia,serif; }.home-occasion-list a:first-child { border-top:1px solid rgba(251,246,236,.25); }.home-occasion-index { font:700 10px Arial,sans-serif; color:#e0dfd4; }.home-occasion-list a span:last-child { font:normal 20px Arial,sans-serif; }
+.home-time-card { min-height:245px; background:#1d3223; }.home-time-number { font:normal clamp(60px,7vw,95px)/1 'Playfair Home',Georgia,serif; letter-spacing:-.06em; }.home-time-number small { font:normal 18px Arial,sans-serif; letter-spacing:0; }
+.home-reason-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:50px; }.home-reason { min-height:235px; padding:20px; }.home-reason h3 { font-size:20px; }
+.home-reviews { padding:90px 0 0; }.home-reviews .home-kicker { display:block; }.home-reviews section { padding-top:30px; padding-bottom:100px; }.home-reviews .heading { color:#FBF6EC; font-family:'Playfair Home',Georgia,serif; font-weight:400; }.home-reviews .eyebrow { color:#FBF6EC; }.home-reviews .text-muted { color:#e0dfd4; }.home-reviews blockquote { background:#1d3223; border:1px solid rgba(251,246,236,.2); }.home-reviews blockquote footer { color:#FBF6EC; }.home-reviews blockquote .text-saffron { color:#FBF6EC; }
+.home-partner { display:flex; align-items:end; justify-content:space-between; gap:30px; padding-top:95px; padding-bottom:105px; }.home-partner p:not(.home-kicker) { margin-top:20px; color:#e0dfd4; font-size:15px; }
+.home-loader { position:fixed; inset:0; z-index:9999; background:#0E1A13; color:#FBF6EC; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:30px; pointer-events:none; }.home-loader>span { font:normal 70px 'Playfair Home',Georgia,serif; }.home-loader small { font:normal 18px Arial,sans-serif; }.home-loader-line { width:180px; height:1px; background:#4a584c; }.home-loader-line i { display:block; height:1px; background:#E8A33D; }
+@media(max-width:1023px) { .home-hero-grid { gap:2%; }.home-reason-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.home-reason { min-height:210px; } }
+@media(max-width:767px) { .home-hero-grid { grid-template-columns:1fr; min-height:0; gap:48px; padding-top:62px; }.home-hero h1 { font-size:clamp(3.1rem,11vw,5.2rem); }.home-hero-art { width:min(90%,430px); margin:auto; }.home-hero-bottom { padding-top:20px; }.home-section-top { align-items:start; flex-direction:column; }.home-card-grid { grid-template-columns:1fr; }.home-package-image { height:230px; }.home-package-body { min-height:190px; }.home-steps,.home-time-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.home-step,.home-time-card { min-height:200px; padding:18px; }.home-occasion-layout { grid-template-columns:1fr; gap:38px; }.home-reason-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.home-reason { min-height:220px; }.home-partner { flex-direction:column; align-items:start; }.home-reviews section { text-align:left; }.home-reviews section>div:first-child { text-align:left; }.home-reviews section>p { text-align:left; } body:has(.home-page) > footer > div:last-child { flex-wrap:wrap; gap:12px; } }
+@media(max-width:380px) { .home-hero h1 { font-size:3.05rem; }.home-actions { flex-direction:column; align-items:stretch; }.home-step h3,.home-time-card h3 { font-size:19px; }.home-reason-grid { grid-template-columns:1fr; }.home-reason { min-height:180px; } }
+@media(prefers-reduced-motion:reduce) { .home-ticker-track { animation:none; }.home-page .home-package img { transition:none; } }
+@media(min-width:768px) and (max-width:1023px) {
+ body:has(.home-page) > header > div > nav { display:none; }
+ body:has(.home-page) > header > div > div.hidden { display:none; }
+ body:has(.home-page) > header > div > details { display:block; }
+ .home-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .home-steps,.home-time-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.home-package-number { padding:4px 7px; border-radius:4px; background:#14261C; }
