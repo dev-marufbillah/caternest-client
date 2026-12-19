@@ -1,0 +1,17 @@
+// Original, decorative line drawings created for CaterNest.
+export function CookScene(){return <>
+ <div className="cook-scene" aria-hidden="true"><svg viewBox="0 0 620 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g className="cook-ingredients" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+   <g className="cook-spice"><path d="M94 152c-21-18-20-49 5-70 27 15 33 46 15 67-6 6-14 8-20 3Z"/><path d="M100 145c-4-22-4-41-1-60M101 118l-11-8m11 19 12-11"/><circle cx="152" cy="91" r="5"/><circle cx="173" cy="118" r="4"/><circle cx="151" cy="139" r="3"/></g>
+   <g className="cook-lemon"><path d="M410 105c28-18 73-7 82 21-11 30-51 45-83 26-13-9-13-36 1-47Z"/><path d="M419 111c5 15 6 29 1 44m5-31 37-15m-33 23 51 0m-53 7 36 18"/></g>
+   <g className="cook-chili"><path d="M188 244c24-23 56-25 85-4-2 35-34 66-79 61-23-3-36-20-39-35 13 9 25 8 33-22Z"/><path d="M267 237c14-15 25-16 33-9m-34 11 17 7"/></g>
+   <g className="cook-onion"><path d="M479 256c-40-10-58-43-45-68 8-17 26-25 31-40 4 16 27 18 36 39 12 26 2 56-22 69Z"/><path d="M466 162c-13 33-16 63-3 89m3-89c19 28 23 62 12 91"/></g>
+   <path className="cook-coriander" d="M332 192c-4-17 6-29 18-26-5-16 9-23 20-11 4-16 18-13 20-2 14-8 25 4 15 14 16 3 18 17 6 22-13 5-21-3-27-8m-34-7c12 20 23 31 32 39m-7-21-3 24m3-24 23 2"/>
+  </g>
+  <g className="cook-pot" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M154 396h307c-3 85-29 126-70 133H225c-41-7-67-48-71-133Z"/><path d="M143 384h329m-310 12c-43-10-58 2-51 23 4 12 19 16 46 15m299-38c43-10 58 2 51 23-4 12-19 16-46 15"/><path d="M195 547h220"/><path d="M449 374l56-83c7-10 20-13 25-6 4 7-2 19-12 23l-61 68"/><path className="cook-flame" d="M244 591c-1-22 17-29 17-48 17 13 24 23 22 44m20 4c-4-21 14-30 12-47 16 13 26 28 21 47m18 0c-2-19 13-26 12-43 15 12 20 25 17 43"/></g>
+  <g className="cook-steam" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path className="cook-draw" pathLength="100" d="M257 362c-25-25 20-31 1-60-13-18-9-31 2-40"/><path className="cook-draw" pathLength="100" d="M317 359c-25-25 20-31 1-60-13-18-9-31 2-40"/><path className="cook-draw" pathLength="100" d="M377 362c-25-25 20-31 1-60-13-18-9-31 2-40"/></g>
+  <g className="cook-plate" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="310" cy="450" rx="214" ry="63"/><ellipse cx="310" cy="441" rx="150" ry="38"/><path d="M198 431c10-42 46-59 76-30 22-44 66-42 81-6 35-25 71 0 68 34"/><path d="M235 423l10-10m17 16 10-10m21 3 11-12m19 17 10-10m22 12 10-10"/><path d="M145 336c-20-11-32-25-34-43 23-7 46 8 53 28m-12 5-31-25"/><path d="M458 342c21-13 33-28 35-47-25-6-47 8-55 30m12 5 32-26"/></g>
+  <g className="cook-serve" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="310" cy="505" rx="205" ry="35"/><path d="M149 491h322M186 476c0-76 53-136 124-136s124 60 124 136H186Z" className="cook-cloche-lid"/><path d="M310 340v-18m-13-7a13 13 0 1 0 26 0 13 13 0 0 0-26 0Z" className="cook-cloche-knob"/><path d="M232 465c12-44 39-67 66-72"/><path d="M492 384c29-22 39-44 32-64m-9 55 20-8m-22-2 11-19"/></g>
+ </svg></div>
+ <div className="cook-progress" aria-hidden="true"><div className="cook-progress-line"><i/></div><div className="cook-progress-labels"><span>Prep</span><span>Cook</span><span>Plate</span><span>Serve</span></div></div>
+ </>}
