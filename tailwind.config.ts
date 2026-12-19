@@ -1,0 +1,2 @@
+import type { Config } from 'tailwindcss';
+export default { content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'], theme: { extend: { colors: { olive: '#1F3D2B', saffron: '#E8A33D', chili: '#C8442F', cream: '#FBF6EC', forest: '#14261C', ink: '#1B1B1B', muted: '#5E5E5E' }, borderRadius: { card: '16px' }, boxShadow: { card: '0 12px 35px rgba(31,61,43,.08)' }, fontFamily: { display: ['Georgia','serif'], body: ['Arial','sans-serif'] } } }, plugins: [] } satisfies Config;
