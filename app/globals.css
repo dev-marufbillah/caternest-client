@@ -162,3 +162,37 @@ body:has(.home-page) .home-footer-steam { display:block; position:absolute; righ
 @media(max-width:767px), (prefers-reduced-motion:reduce) { .cook-draw { stroke-dashoffset:0; } }
 
 .cook-cloche-lid,.cook-cloche-knob { transform-box:fill-box; transform-origin:center; }
+
+/* The chef is original SVG art. On desktop it stays alongside the content;
+   on small screens it becomes a light, static illustration in the hero. */
+.home-hero-art { padding:0; }
+.home-hero-art:before { display:none; }
+.cook-scene { z-index:2; position:fixed; top:15vh; right:4vw; width:min(35vw,500px); height:auto; opacity:1; color:inherit; pointer-events:none; }
+.cook-scene svg { display:block; width:100%; height:auto; overflow:visible; }
+.cook-scene .chef-steam,.cook-scene .chef-taste,.cook-scene .chef-serving,.cook-scene .chef-cover { opacity:0; }
+.cook-scene .chef-fire { opacity:.7; }
+.chef-steam-loop { animation:chef-steam 3s ease-in-out infinite; transform-origin:center; }
+.chef-fire-loop { animation:chef-fire 1.8s ease-in-out infinite; transform-origin:50% 100%; }
+@keyframes chef-steam { 0%,100% { transform:translateY(0); opacity:.65; } 50% { transform:translateY(-7px); opacity:1; } }
+@keyframes chef-fire { 0%,100% { transform:scaleY(.92); opacity:.8; } 50% { transform:scaleY(1.05); opacity:1; } }
+.home-stats { display:flex; gap:32px; margin-top:25px; }
+.home-stat { display:flex; align-items:baseline; gap:8px; color:#1F3D2B; }
+.home-stat strong { font:normal 29px 'Playfair Home',Georgia,serif; }
+.home-stat > span { font-size:11px; font-weight:700; }
+.home-package { transition:transform .65s cubic-bezier(.22,1,.36,1); }
+.home-package:hover { transform:translateY(-6px); }
+.home-package-image img,.home-food-mark { transition:transform .65s cubic-bezier(.22,1,.36,1); }
+.home-package:hover img,.home-package:hover .home-food-mark { transform:scale(1.04); }
+@media(min-width:1024px) {
+ .home-page .home-section .home-wrap,.home-page .home-reviews > .home-wrap,.home-page .home-reviews section,.home-page .home-partner { max-width:calc(100% - min(38vw,550px)); margin-left:0; margin-right:auto; }
+ .home-page .home-reason-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .home-page .home-occasion-layout { grid-template-columns:1fr; gap:40px; }
+ .home-page .home-reviews section { text-align:left; }
+ .home-page .home-reviews section > div:first-child,.home-page .home-reviews section > p { text-align:left; }
+ .home-page .home-reviews .heading { font-size:clamp(2.5rem,4.1vw,4rem); }
+}
+@media(min-width:768px) and (max-width:1023px) { .cook-scene { top:18vh; right:3vw; width:34vw; }.home-page .home-section .home-wrap,.home-page .home-reviews section,.home-page .home-reviews > .home-wrap,.home-page .home-partner { max-width:65%; margin-left:0; margin-right:auto; }.home-card-grid,.home-reason-grid { grid-template-columns:1fr 1fr; }.home-occasion-layout { grid-template-columns:1fr; gap:35px; }.home-time-grid,.home-steps { grid-template-columns:1fr 1fr; } }
+@media(max-width:767px) { .home-hero-art { width:min(100%,430px); margin:auto; }.cook-scene { position:relative; inset:auto; width:100%; height:auto; opacity:1; }.cook-scene .chef-onion,.cook-scene .chef-table { display:block; }.cook-progress { right:4px; }.home-package:hover { transform:none; } }
+@media(prefers-reduced-motion:reduce) { .cook-scene .chef-steam-loop,.cook-scene .chef-fire-loop { animation:none!important; }.cook-scene .chef-taste,.cook-scene .chef-steam,.cook-scene .chef-serving,.cook-scene .chef-cover { opacity:0!important; }.cook-scene .chef-fire { opacity:.7!important; }.home-package:hover,.home-package:hover img,.home-package:hover .home-food-mark { transform:none; } }
+@media(max-width:767px) { .home-wrap { padding-right:54px; } }
+@media(min-width:768px) { .home-page .home-section h2 { font-size:clamp(2.8rem,4.3vw,4.25rem); }.home-page .home-aside { max-width:220px; } }
