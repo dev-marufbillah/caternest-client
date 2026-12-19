@@ -3,7 +3,6 @@ import {FlowConnector} from '../components/flow-connector';
 import {JourneyLoader} from '../components/journey-loader';
 import {Testimonials} from '../components/testimonials';
 import {Featured} from '../components/featured';
-import {HomeLoader} from '../components/home-loader';
 import {HomeMotion} from '../components/home-motion';
 import {CookMotion} from '../components/cook-motion';
 import {HomeHero} from '../components/home-hero';
@@ -11,7 +10,7 @@ import Link from 'next/link';
 import {UtensilsCrossed,ClipboardList,CalendarDays,Sparkles,BadgeCheck,HeartHandshake,WalletCards,MapPin,ShieldCheck} from 'lucide-react';
 const steps=[{icon:UtensilsCrossed,title:'Explore packages',text:'Find a menu that feels right for your occasion.'},{icon:ClipboardList,title:'Share the details',text:'Tell us when, where, and how many are joining.'},{icon:CalendarDays,title:'Get confirmed',text:'Your catering partner reviews your request.'},{icon:Sparkles,title:'Enjoy your event',text:'Make memories. Pay in full after your event.'}];
 const reasons=[{icon:BadgeCheck,title:'Verified Partners',text:'Thoughtful professionals who care about every detail.'},{icon:HeartHandshake,title:'Flexible Packages',text:'Menus for intimate tables and grand celebrations.'},{icon:WalletCards,title:'Transparent Pricing',text:'Clear per-person pricing, without negotiations.'},{icon:MapPin,title:'Easy Booking Management',text:'Keep every event detail in one convenient place.'},{icon:ShieldCheck,title:'Secure Online Payments',text:'Pay the full amount after your event is complete.'}];
-export default function Home(){return <div className="home-page"><HomeLoader/><CookMotion/><HomeMotion/>
+export default function Home(){return <div className="home-page"><CookMotion/><HomeMotion/>
 <HomeHero/>
 <div className="home-ticker" role="region" aria-label="Occasions: Wedding, Corporate, Birthday, Outdoor, Family Feast"><div className="home-ticker-track">{[0,1].map(n=><div className="home-ticker-group" aria-hidden="true" key={n}>{['Wedding','Corporate','Birthday','Outdoor','Family Feast'].map(x=><span key={x}>{x}<b>✳</b></span>)}</div>)}</div></div>
 <Featured/>

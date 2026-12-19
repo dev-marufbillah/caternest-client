@@ -29,8 +29,8 @@ export function HomeMotion(){
    observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;observer?.unobserve(entry.target);const el=entry.target as HTMLElement;const peers=el.parentElement?Array.from(el.parentElement.children):[];reveal(el,Math.max(0,peers.indexOf(el)))}} ,{threshold:.12});
    scan();mutations=new MutationObserver(scan);mutations.observe(root,{childList:true,subtree:true});
   };
-  const start=()=>{if(fallback)clearTimeout(fallback);window.removeEventListener('caternest:home-ready',start);void run()};
-  if(document.documentElement.dataset.caternestLoading==='true'){window.addEventListener('caternest:home-ready',start,{once:true});fallback=setTimeout(start,1500)}else if(mobile){fallback=setTimeout(start,4000)}else start();
+  const start=()=>{if(fallback)clearTimeout(fallback);window.removeEventListener('caternest-site-loader-end',start);void run()};
+  if(document.documentElement.classList.contains('site-loader-running')){window.addEventListener('caternest-site-loader-end',start,{once:true});fallback=setTimeout(start,3100)}else start();
   if(!mobile){void import('lenis').then(({default:Lenis})=>{if(disposed||preference.matches)return;const lenis=new Lenis({autoRaf:true,smoothWheel:true,lerp:.13,prevent:node=>Boolean(node.closest('[data-lenis-prevent]'))});stopSmooth=()=>lenis.destroy()})}
   const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
   const onMove=(event:PointerEvent)=>{if(!fine.matches||preference.matches||!root)return;const magnetic=(event.target as Element).closest<HTMLElement>('.journey-buttons .home-button');if(magnetic){const box=magnetic.getBoundingClientRect();magnetic.style.transform=`translate(${((event.clientX-box.left)/box.width-.5)*6}px,${((event.clientY-box.top)/box.height-.5)*6}px)`}const target=(event.target as Element).closest<HTMLElement>('.home-package,.home-step,.home-reason,.journey-package,.journey-service');if(!target)return;const rect=target.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;target.style.setProperty('--tilt-x',`${(0.5-y)*12}deg`);target.style.setProperty('--tilt-y',`${(x-.5)*12}deg`);target.style.setProperty('--glow-x',`${x*100}%`);target.style.setProperty('--glow-y',`${y*100}%`);};
@@ -39,7 +39,7 @@ export function HomeMotion(){
   root.addEventListener('pointermove',onMove);root.addEventListener('pointerout',onOut);
   const stop=()=>{window.removeEventListener('scroll',onPhotoScroll);cancelAnimationFrame(photoFrame);root.removeEventListener('pointermove',onMove);root.removeEventListener('pointerout',onOut);observer?.disconnect();mutations?.disconnect();activeAnimations.forEach(a=>a.complete());stopSmooth?.()};
   const onPreference=()=>{if(preference.matches)stop()};preference.addEventListener('change',onPreference);
-  return()=>{disposed=true;if(fallback)clearTimeout(fallback);window.removeEventListener('caternest:home-ready',start);preference.removeEventListener('change',onPreference);stop()};
+  return()=>{disposed=true;if(fallback)clearTimeout(fallback);window.removeEventListener('caternest-site-loader-end',start);preference.removeEventListener('change',onPreference);stop()};
  },[]);
  return null;
 }

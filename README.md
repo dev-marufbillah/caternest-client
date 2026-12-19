@@ -58,3 +58,6 @@ Inter and Playfair Display are distributed under SIL Open Font License 1.1; lice
 - Admin, Manager and Customer: [A Woman Using a Laptop at Work](https://www.pexels.com/video/a-woman-using-a-laptop-at-work-8178937/) by Cedric Fauntleroy (Pexels).
 - Login and Register: [A woman sitting at a desk in front of a computer](https://www.pexels.com/video/a-woman-sitting-at-a-desk-in-front-of-a-computer-6172657/) by RDNE Stock project (Pexels).
 - Both are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed and crossfaded for looping, without sound, encoded as 1080p H.264 and VP9. Each poster is the first frame of that processed clip. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs. The depicted people do not endorse CaterNest.
+
+### First-entry loader video
+- [Two people walking through a restaurant](https://www.pexels.com/video/two-people-walking-through-a-restaurant-with-a-table-27967697/) by Orhan Pergel, used and trimmed under the [Pexels License](https://www.pexels.com/license/). The video shows patrons entering a café, not an endorsement by the people or venue. The 1080p muted excerpt is loaded only for the first entry on suitable desktop connections; the poster is its first frame.
