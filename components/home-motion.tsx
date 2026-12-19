@@ -15,12 +15,14 @@ export function HomeMotion(){
    const {animate}=await import('framer-motion/dom/mini');
    if(disposed||preference.matches)return;
    const seen=new WeakSet<Element>();
-   const selector='.home-kicker, .home-section h2, .home-step, .home-package:not(.home-skeleton), .home-time-card, .home-reason, .home-occasion-list a, .home-reviews blockquote, .home-partner h2';
+   const selector='.home-kicker, .home-section h2, .home-hero-description, .home-intro, .home-aside, .home-actions > a, .home-scroll, .home-text-link, .home-step, .home-package:not(.home-skeleton), .home-time-card, .home-reason, .home-occasion-list a, .home-reviews blockquote, .home-partner h2, .home-partner p:not(.home-kicker), .home-partner > a';
    const reveal=(element:HTMLElement,index:number)=>{
     if(seen.has(element))return;seen.add(element);
     const delay=Math.min(index%4,3)*(mobile?.045:.075);
-    const anim=animate(element,{opacity:[.86,1],transform:[`translateY(${mobile?8:16}px)`,'translateY(0px)']},{duration:.65,delay,ease:easing});
+    const anim=animate(element,{opacity:[.8,1],transform:[`translateY(${mobile?20:32}px)`,'translateY(0px)']},{duration:.65,delay,ease:easing});
     activeAnimations.push(anim);
+    void anim.then(()=>{anim.cancel();element.style.removeProperty('transform');element.style.removeProperty('opacity')});
+    if(element.classList.contains('home-step'))element.querySelectorAll<SVGGeometryElement>('svg path, svg line, svg polyline, svg circle, svg rect').forEach(shape=>{try{const length=shape.getTotalLength();if(!length)return;const draw=shape.animate([{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}],{duration:650,delay:delay*1000,easing:'cubic-bezier(.22,1,.36,1)'});draw.onfinish=()=>draw.cancel()}catch{}});
    };
    root.querySelectorAll<HTMLElement>('.hero-reveal-line').forEach((el,i)=>reveal(el,i));
    const scan=()=>root.querySelectorAll<HTMLElement>(selector).forEach(el=>{if(!seen.has(el))observer?.observe(el)});
