@@ -46,3 +46,7 @@ The following illustrative photographs are used for the Occasion Journey, under 
 - Outdoor: Ron Lach, [Food and Drinking Water on a Picnic Table](https://www.pexels.com/photo/food-and-drinking-water-on-a-picnic-table-10024438/).
 - Family: Snapwire, [Heart Shaped Bread Beside Stainless Steel Fork](https://www.pexels.com/photo/no-person-food-traditional-table-65060/).
 - Food detail: Olga Lioncat, [Delicious Served on Buffet Table](https://www.pexels.com/photo/delicious-served-on-buffet-table-7245480/).
+
+### Dashboard reception artwork and fonts
+
+The dashboard and authentication background is an original, decorative SVG illustration created for CaterNest. Pexels reception and café clips were reviewed but did not show the requested full catering-office scene, so no third-party video is used here. The illustrated background is blurred and covered with a cream overlay; motion pauses when the page is hidden and is disabled for reduced motion, touch/mobile devices, and reported data-saving/slow connections. There is no video download on these pages. Inter is by the Inter Project Authors and Playfair Display is by its respective authors; both are distributed under the SIL Open Font License 1.1, included in `public/fonts/INTER-OFL.txt` and `public/fonts/PLAYFAIR-OFL.txt`.
