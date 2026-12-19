@@ -14,7 +14,8 @@ SSLCommerz sandbox integration has mock tests but still needs real gateway crede
 
 ## Environment variables
 
-- `NEXT_PUBLIC_API_URL`: public base URL of the Express API.
+- `NEXT_PUBLIC_API_URL`: leave empty to use the same-origin API proxy.
+- `API_PROXY_TARGET`: server-side API origin, such as the Render service URL.
 
 ## Local setup
 
