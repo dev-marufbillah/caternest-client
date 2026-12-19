@@ -55,6 +55,6 @@ Inter and Playfair Display are distributed under SIL Open Font License 1.1; lice
 `node scripts/generate-dashboard-demo.mjs > /tmp/caternest-dashboard-demo.json` creates a clearly labelled synthetic 12-month fixture for mock browser tests. It only writes JSON to stdout and never connects to MongoDB or inserts bookings, payments, reviews, or revenue into any database. Never import those demo records into production.
 
 ### Decorative office video credits
-- Admin and Customer: [A Woman Working On The Computer In An Office](https://www.pexels.com/video/a-woman-working-on-the-computer-in-an-office-3044764/) by fauxels (Pexels).
-- Manager, Login and Register: [A woman sitting at a desk in front of a computer](https://www.pexels.com/video/a-woman-sitting-at-a-desk-in-front-of-a-computer-6172657/) by RDNE Stock project (Pexels).
-- Both are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed and crossfaded for looping, without sound, encoded as 1080p H.264 and VP9. The poster for each is the first frame of that same processed clip. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs.
+- Admin, Manager and Customer: [A Woman Using a Laptop at Work](https://www.pexels.com/video/a-woman-using-a-laptop-at-work-8178937/) by Cedric Fauntleroy (Pexels).
+- Login and Register: [A woman sitting at a desk in front of a computer](https://www.pexels.com/video/a-woman-sitting-at-a-desk-in-front-of-a-computer-6172657/) by RDNE Stock project (Pexels).
+- Both are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed and crossfaded for looping, without sound, encoded as 1080p H.264 and VP9. Each poster is the first frame of that processed clip. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs. The depicted people do not endorse CaterNest.
