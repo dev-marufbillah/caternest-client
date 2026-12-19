@@ -1,28 +1,35 @@
 'use client';
 import {useEffect} from 'react';
 
-// SVG is already visible as a static drawing if JavaScript or motion is unavailable.
+// The drawing exists without JavaScript; GSAP only enhances its decorative parts.
 export function CookMotion(){
  useEffect(()=>{
   const scene=document.querySelector<HTMLElement>('.cook-scene');
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  if(!scene||preference.matches)return;
-  let disposed=false;let stop:(()=>void)|undefined;
-  const get=(s:string)=>scene.querySelector<SVGElement>(s);
-  const ingredients=get('.cook-ingredients'),pot=get('.cook-pot'),steam=get('.cook-steam'),plate=get('.cook-plate'),serve=get('.cook-serve'),lid=get('.cook-cloche-lid'),knob=get('.cook-cloche-knob'),flame=get('.cook-flame');
-  const lines=scene.querySelectorAll<SVGElement>('.cook-draw');const meter=document.querySelector<HTMLElement>('.cook-progress-line i');
-  const mobile=matchMedia('(max-width: 767px)').matches;
-  let ranges={feature:0,how:0,occasions:0,reviews:0,end:1};
-  const locate=(selector:string)=>{const el=document.querySelector(selector);return el?el.getBoundingClientRect().top+scrollY:0};
-  const measure=()=>{ranges={feature:locate('.home-featured'),how:locate('.home-how'),occasions:locate('.home-occasions'),reviews:locate('.home-reviews'),end:Math.max(1,document.documentElement.scrollHeight-innerHeight)}};
-  const smooth=(a:number,b:number,x:number)=>{const t=Math.max(0,Math.min(1,(x-a)/Math.max(1,b-a)));return t*t*(3-2*t)};
-  const opacity=(el:SVGElement|null,v:number)=>{if(el)el.style.opacity=String(Math.max(0,Math.min(1,v)))};
-  const move=(el:SVGElement|null,x:number,y:number,r=0)=>{if(el)el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`};
-  const update=(progress:number)=>{const y=progress*ranges.end;const fold=smooth(ranges.feature-innerHeight*.7,ranges.how,y);const cooking=smooth(ranges.how-innerHeight*.7,ranges.how+innerHeight*.25,y);const plating=smooth(ranges.occasions-innerHeight*.55,ranges.occasions+innerHeight*.35,y);const serving=smooth(ranges.reviews-innerHeight*.65,ranges.reviews+innerHeight*.25,y);const finish=smooth(ranges.end-innerHeight*.5,ranges.end,y);opacity(ingredients,1-fold);move(ingredients,0,fold*(mobile?20:65));opacity(pot,(1-plating)*(.7+.3*fold));opacity(steam,cooking*(1-plating)*(1-finish));move(steam,0,-cooking*(mobile?6:20));move(flame,0,-cooking*4);opacity(plate,plating*(1-serving));opacity(serve,serving);move(lid,serving*(mobile?8:22),-serving*(mobile?12:35),serving*8);move(knob,serving*(mobile?8:22),-serving*(mobile?12:35),serving*8);if(!mobile)lines.forEach(line=>line.style.strokeDashoffset=String(100*(1-cooking)));if(meter)meter.style.transform=`scaleY(${progress})`};
-  measure();const resize=new ResizeObserver(measure);resize.observe(document.querySelector('.home-page')!);window.addEventListener('resize',measure);
-  void import('framer-motion/dom').then(({scroll})=>{if(disposed||preference.matches)return;stop=scroll(progress=>update(progress));update(Math.min(1,scrollY/ranges.end))});
-  const onPreference=()=>{if(preference.matches)stop?.()};preference.addEventListener('change',onPreference);
-  return()=>{disposed=true;stop?.();resize.disconnect();window.removeEventListener('resize',measure);preference.removeEventListener('change',onPreference)};
+  const progress=document.querySelector<HTMLElement>('.cook-progress-line i');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!scene||reduced.matches)return;
+  let disposed=false;let cleanup=()=>{};
+  if(matchMedia('(max-width: 767px)').matches){
+   let frame=0;const update=()=>{frame=0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);if(progress)progress.style.transform=`scaleY(${Math.max(0,Math.min(1,scrollY/max))})`};
+   const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};window.addEventListener('scroll',onScroll,{passive:true});update();cleanup=()=>{window.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame)};
+  }else{
+   void Promise.all([import('gsap'),import('gsap/ScrollTrigger')]).then(([g,s])=>{
+    if(disposed||reduced.matches)return;
+    const gsap=g.gsap,ScrollTrigger=s.ScrollTrigger;gsap.registerPlugin(ScrollTrigger);
+    const ctx=gsap.context(()=>{
+     gsap.set('.chef-stir-arm',{transformOrigin:'12% 12%'});gsap.set('.chef-head',{transformOrigin:'50% 90%'});gsap.set('.chef-pot',{transformOrigin:'50% 85%'});gsap.set('.chef-cover',{transformOrigin:'50% 50%'});
+     const timeline=gsap.timeline({scrollTrigger:{trigger:document.documentElement,start:0,end:'max',scrub:.35,invalidateOnRefresh:true,onUpdate:self=>{if(progress)progress.style.transform=`scaleY(${self.progress})`}}});
+     timeline.to('.chef-fire',{opacity:1,duration:.4},0).to('.chef-dropping',{y:120,x:75,opacity:0,duration:.8},.65).to('.chef-food',{opacity:.9,duration:.6},1).to('.chef-steam',{opacity:.85,duration:.6},1.5)
+      .to('.chef-stir-arm',{rotation:-13,duration:.4,repeat:3,yoyo:true,ease:'sine.inOut'},1.6)
+      .to('.chef-head',{rotation:-6,duration:.6},2.8).to('.chef-taste',{opacity:1,y:-18,duration:.6},2.8).to('.chef-stir-arm',{opacity:.35,duration:.5},2.8)
+      .to('.chef-taste',{opacity:0,duration:.5},3.7).to('.chef-head',{rotation:0,duration:.6},3.7).to('.chef-pot',{rotation:13,x:28,y:-18,duration:.8},3.8).to('.chef-serving',{opacity:1,y:-10,duration:.6},4)
+      .to('.chef-cover',{opacity:1,y:0,duration:.6},4.45).to('.chef-steam',{opacity:0,y:-25,duration:.7},4.7).to('.chef-fire',{opacity:.25,duration:.7},4.7).to('.chef-dropping',{opacity:0,duration:.3},4.7);
+    },scene);
+    cleanup=()=>ctx.revert();
+   });
+  }
+  const onChange=()=>{if(reduced.matches)cleanup()};reduced.addEventListener('change',onChange);
+  return()=>{disposed=true;cleanup();reduced.removeEventListener('change',onChange)};
  },[]);
  return null;
 }
