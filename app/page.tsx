@@ -1,6 +1,6 @@
 import {Featured} from '../components/featured';
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, CalendarDays, ChefHat, ClipboardList, HeartHandshake, MapPin, ShieldCheck, Sparkles, UtensilsCrossed, WalletCards } from 'lucide-react';
+import { ArrowRight, BadgeCheck, CalendarDays, ClipboardList, HeartHandshake, MapPin, ShieldCheck, Sparkles, UtensilsCrossed, WalletCards } from 'lucide-react';
 const steps=[{icon:UtensilsCrossed,title:'Explore packages',text:'Find a menu that feels right for your occasion.'},{icon:ClipboardList,title:'Share the details',text:'Tell us when, where, and how many are joining.'},{icon:CalendarDays,title:'Get confirmed',text:'Your catering partner reviews your request.'},{icon:Sparkles,title:'Enjoy your event',text:'Make memories. Pay in full after your event.'}];
 const features=[['Verified Partners','Thoughtful professionals who care about every detail.'],['Flexible Packages','Menus for intimate tables and grand celebrations.'],['Transparent Pricing','Clear per-person pricing, without negotiations.'],['Easy Booking Management','Keep every event detail in one convenient place.'],['Secure Online Payments','Pay the full amount after your event is complete.']];
 const categories=['Wedding','Corporate','Birthday','Outdoor','Family Gathering'];
