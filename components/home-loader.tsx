@@ -4,7 +4,7 @@ import {Logo} from './logo';
 export function HomeLoader(){
  const [count,setCount]=useState<number|null>(null);
  useEffect(()=>{
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches)return;
   try{if(localStorage.getItem('caternest-home-seen'))return;localStorage.setItem('caternest-home-seen','1')}catch{return}
   document.documentElement.dataset.caternestLoading='true';
   const start=performance.now();let frame=0;let timer:ReturnType<typeof setTimeout>;

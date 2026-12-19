@@ -15,11 +15,11 @@ export function HomeMotion(){
    const {animate}=await import('framer-motion/dom/mini');
    if(disposed||preference.matches)return;
    const seen=new WeakSet<Element>();
-   const selector='.home-kicker, .home-section h2, .home-hero-description, .home-intro, .home-aside, .home-actions > a, .home-scroll, .home-text-link, .home-step, .home-package:not(.home-skeleton), .home-time-card, .home-reason, .home-occasion-list a, .home-reviews blockquote, .home-partner h2, .home-partner p:not(.home-kicker), .home-partner > a';
+   const selector='.home-kicker, .home-section:not(.journey-section) h2, .home-hero-description, .home-intro, .home-aside, .home-actions > a, .home-scroll, .home-text-link, .home-step, .home-package:not(.home-skeleton), .home-time-card, .home-reason, .home-occasion-list a, .home-reviews blockquote, .home-partner h2, .home-partner p:not(.home-kicker), .home-partner > a, .journey-copy .home-kicker, .journey-word, .journey-copy > p:not(.home-kicker), .journey-photos figure, .journey-package, .journey-service, .review-word, .review-star';
    const reveal=(element:HTMLElement,index:number)=>{
-    if(seen.has(element))return;seen.add(element);
+    if(seen.has(element))return;seen.add(element);if(mobile&&element.classList.contains('home-hero-description'))return;
     const delay=Math.min(index%4,3)*(mobile?.045:.075);
-    const anim=animate(element,{opacity:[.8,1],transform:[`translateY(${mobile?20:32}px)`,'translateY(0px)']},{duration:.65,delay,ease:easing});
+    const isPhoto=element.matches('.journey-photos figure');const isWord=element.matches('.journey-word,.review-word,.review-star');const start=isPhoto?`translateX(${index%2?30:-30}px) scale(.97)`:`translateY(${isWord?10:mobile?20:32}px)`;const anim=animate(element,{opacity:[isWord?.65:.8,1],transform:[start,'translate(0px,0px) scale(1)']},{duration:isWord?.45:.65,delay,ease:easing});
     activeAnimations.push(anim);
     void anim.then(()=>{anim.cancel();element.style.removeProperty('transform');element.style.removeProperty('opacity')});
     if(element.classList.contains('home-step'))element.querySelectorAll<SVGGeometryElement>('svg path, svg line, svg polyline, svg circle, svg rect').forEach(shape=>{try{const length=shape.getTotalLength();if(!length)return;const draw=shape.animate([{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}],{duration:650,delay:delay*1000,easing:'cubic-bezier(.22,1,.36,1)'});draw.onfinish=()=>draw.cancel()}catch{}});
@@ -30,9 +30,13 @@ export function HomeMotion(){
    scan();mutations=new MutationObserver(scan);mutations.observe(root,{childList:true,subtree:true});
   };
   const start=()=>{if(fallback)clearTimeout(fallback);window.removeEventListener('caternest:home-ready',start);void run()};
-  if(document.documentElement.dataset.caternestLoading==='true'){window.addEventListener('caternest:home-ready',start,{once:true});fallback=setTimeout(start,1500)}else start();
+  if(document.documentElement.dataset.caternestLoading==='true'){window.addEventListener('caternest:home-ready',start,{once:true});fallback=setTimeout(start,1500)}else if(mobile){fallback=setTimeout(start,4000)}else start();
   if(!mobile){void import('lenis').then(({default:Lenis})=>{if(disposed||preference.matches)return;const lenis=new Lenis({autoRaf:true,smoothWheel:true,lerp:.13,prevent:node=>Boolean(node.closest('[data-lenis-prevent]'))});stopSmooth=()=>lenis.destroy()})}
-  const stop=()=>{observer?.disconnect();mutations?.disconnect();activeAnimations.forEach(a=>a.complete());stopSmooth?.()};
+  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+  const onMove=(event:PointerEvent)=>{if(!fine.matches||preference.matches||!root)return;const magnetic=(event.target as Element).closest<HTMLElement>('.journey-buttons .home-button');if(magnetic){const box=magnetic.getBoundingClientRect();magnetic.style.transform=`translate(${((event.clientX-box.left)/box.width-.5)*6}px,${((event.clientY-box.top)/box.height-.5)*6}px)`}const target=(event.target as Element).closest<HTMLElement>('.home-package,.journey-package,.journey-service');if(!target)return;const rect=target.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;target.style.setProperty('--tilt-x',`${(0.5-y)*12}deg`);target.style.setProperty('--tilt-y',`${(x-.5)*12}deg`);target.style.setProperty('--glow-x',`${x*100}%`);target.style.setProperty('--glow-y',`${y*100}%`);};
+  const onOut=(event:PointerEvent)=>{const magnetic=(event.target as Element).closest<HTMLElement>('.journey-buttons .home-button');if(magnetic&&!magnetic.contains(event.relatedTarget as Node))magnetic.style.removeProperty('transform');const target=(event.target as Element).closest<HTMLElement>('.home-package,.journey-package,.journey-service');if(target&&!target.contains(event.relatedTarget as Node)){target.style.removeProperty('--tilt-x');target.style.removeProperty('--tilt-y')}};
+  root.addEventListener('pointermove',onMove);root.addEventListener('pointerout',onOut);
+  const stop=()=>{root.removeEventListener('pointermove',onMove);root.removeEventListener('pointerout',onOut);observer?.disconnect();mutations?.disconnect();activeAnimations.forEach(a=>a.complete());stopSmooth?.()};
   const onPreference=()=>{if(preference.matches)stop()};preference.addEventListener('change',onPreference);
   return()=>{disposed=true;if(fallback)clearTimeout(fallback);window.removeEventListener('caternest:home-ready',start);preference.removeEventListener('change',onPreference);stop()};
  },[]);
