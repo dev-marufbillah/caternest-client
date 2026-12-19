@@ -393,3 +393,12 @@ body:has(.dashboard-shell)>footer{display:none}
 .dashboard-shell.dashboard-shell .dashboard-main .dashboard-signoff{background-color:#1f3d2b!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important}
 .overview-header:before{inset:0}
 @media(max-width:600px){.overview-header:before{inset:0}}
+/* An unfiltered, high-resolution workspace image; only welcome copy has a scrim. */
+.dashboard-shell>.reception-scene .reception-parallax{scale:1;inset:0;transform:none}
+.dashboard-shell>.reception-scene .reception-photo{background-image:url('/images/cafe-team-2560.webp');background-position:center center;filter:none;transform:none;animation:none}
+.dashboard-shell.is-overview>.reception-scene .reception-overlay,.dashboard-shell.is-detail>.reception-scene .reception-overlay{background:transparent}
+.dashboard-sidebar{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.overview-header{z-index:50;overflow:visible}.overview-actions-menu{z-index:51}.overview-actions-menu>div{z-index:52;max-height:min(70vh,420px);overflow-y:auto}
+.overview-header:before{right:auto;width:min(700px,70%)}
+@media(max-width:767px){.dashboard-shell>.reception-scene .reception-photo{background-image:url('/images/cafe-team-2560.webp');background-position:65% center;transform:none;animation:none}}
+@media(max-width:600px){.overview-header:before{width:100%;background:linear-gradient(90deg,rgba(14,26,19,.86),rgba(14,26,19,.65) 70%,rgba(14,26,19,.2))}}

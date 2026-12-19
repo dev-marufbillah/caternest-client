@@ -53,3 +53,5 @@ The dashboard and authentication background is a photograph by Kampus Production
 
 ### Isolated dashboard QA fixtures
 `node scripts/generate-dashboard-demo.mjs > /tmp/caternest-dashboard-demo.json` creates a clearly labelled synthetic 12-month fixture for mock browser tests. It only writes JSON to stdout and never connects to MongoDB or inserts bookings, payments, reviews, or revenue into any database. Never import those demo records into production.
+
+Dashboard photo: Ketut Subiyanto, [Happy diverse colleagues working on laptop](https://www.pexels.com/photo/happy-diverse-colleagues-working-on-laptop-4350084/), original 5842 × 3895, Pexels free license; resized to 2560 px wide without upscaling.
