@@ -196,3 +196,17 @@ body:has(.home-page) .home-footer-steam { display:block; position:absolute; righ
 @media(prefers-reduced-motion:reduce) { .cook-scene .chef-steam-loop,.cook-scene .chef-fire-loop { animation:none!important; }.cook-scene .chef-taste,.cook-scene .chef-steam,.cook-scene .chef-serving,.cook-scene .chef-cover { opacity:0!important; }.cook-scene .chef-fire { opacity:.7!important; }.home-package:hover,.home-package:hover img,.home-package:hover .home-food-mark { transform:none; } }
 @media(max-width:767px) { .home-wrap { padding-right:54px; } }
 @media(min-width:768px) { .home-page .home-section h2 { font-size:clamp(2.8rem,4.3vw,4.25rem); }.home-page .home-aside { max-width:220px; } }
+
+/* Full-bleed, decorative real kitchen footage; the page always has a poster. */
+.cooking-background {position:fixed;inset:0;z-index:-1;pointer-events:none;background:#FBF6EC;overflow:hidden}
+.cooking-layer,.cooking-overlay {position:absolute;inset:0}
+.cooking-layer {background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
+.cooking-layer.is-active {opacity:1}
+.cooking-layer video {width:100%;height:100%;object-fit:cover;display:block}
+.cooking-overlay {background:rgba(251,246,236,.78);transition:background .8s ease}
+.cooking-background.is-hero .cooking-overlay {background:linear-gradient(90deg,rgba(251,246,236,.94) 0%,rgba(251,246,236,.85) 42%,rgba(251,246,236,.55) 100%)}
+.hero-line {display:block}.hero-reveal-line {display:inline-block}
+.home-hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:768px){.home-page .home-section .home-wrap,.home-page .home-reviews > .home-wrap,.home-page .home-reviews section,.home-page .home-partner {max-width:1200px;margin-left:auto;margin-right:auto}.home-page .home-occasion-layout {grid-template-columns:1fr 1fr}.home-page .home-reason-grid {grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:767px){.home-hero-grid {grid-template-columns:1fr;min-height:620px}.cooking-background.is-hero .cooking-overlay {background:rgba(251,246,236,.8)}.cooking-layer {background-position:60% center}}
+@media(prefers-reduced-motion:reduce){.cooking-layer,.cooking-overlay {transition:none}}
