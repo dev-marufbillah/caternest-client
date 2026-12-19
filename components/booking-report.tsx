@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+import {authClient} from '../lib/auth';
+import {API} from '../lib/api';
+export function BookingReport({bookingId,initialMessage=''}:{bookingId:string;initialMessage?:string}){
+ const [message,setMessage]=useState(initialMessage),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setNotice('');setError('');try{const token=(await authClient.token()).data?.token;const r=await fetch(`${API}/api/bookings/${bookingId}/report`,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({message})});const b=await r.json();if(!r.ok)throw new Error(b.error?.message||'Unable to send report.');setNotice('Your report was saved for the admin team.')}catch(e){setError(e instanceof Error?e.message:'Unable to send report.')}finally{setBusy(false)}}
+ return <form onSubmit={submit} className="mt-8 border-t border-olive/10 pt-6"><h3 className="font-display text-xl text-olive">Report an issue</h3><p className="mt-2 text-sm text-muted">Share a concern privately with the admin team. Sending again replaces your previous report.</p><label className="mt-3 block text-sm font-bold">Issue details<textarea required minLength={10} maxLength={1500} value={message} onChange={e=>setMessage(e.target.value)} className="mt-2 w-full rounded-xl border border-olive/20 bg-white p-3 font-normal"/></label><button disabled={busy} className="mt-3 rounded-full border border-olive px-5 py-2 text-sm font-bold text-olive disabled:opacity-50">{busy?'Sending…':'Send report'}</button>{notice&&<p role="status" className="mt-2 text-sm text-olive">{notice}</p>}{error&&<p role="alert" className="mt-2 text-sm text-chili">{error}</p>}</form>
+}
