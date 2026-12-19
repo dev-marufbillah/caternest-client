@@ -160,3 +160,5 @@ body:has(.home-page) .home-footer-steam { display:block; position:absolute; righ
 @media(prefers-reduced-motion:reduce) { .cook-scene .cook-ingredients,.cook-scene .cook-pot { opacity:1!important; transform:none!important; }.cook-scene .cook-steam,.cook-scene .cook-plate,.cook-scene .cook-serve { opacity:0!important; }.cook-progress { display:none; } }
 .cook-draw { stroke-dasharray:100; stroke-dashoffset:100; }
 @media(max-width:767px), (prefers-reduced-motion:reduce) { .cook-draw { stroke-dashoffset:0; } }
+
+.cook-cloche-lid,.cook-cloche-knob { transform-box:fill-box; transform-origin:center; }
