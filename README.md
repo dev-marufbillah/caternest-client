@@ -1,16 +1,14 @@
 # CaterNest
 
-CaterNest is an in-progress catering service management platform connecting customers with catering partners. **It is not production-ready or deployed.**
+CaterNest is an in-progress catering service management platform connecting customers with catering partners. The current preview is deployed at https://caternest-client.vercel.app; it is not ready for real payments.
 
 ## Current scope
 
-The Next.js client includes a responsive home page, package search and detail pages, session-aware navigation, email and Google sign-in forms, booking request and list interfaces, basic role-specific workspaces, and the CaterNest Assistant chat interface. Features depend on the separate CaterNest server.
+The Next.js client provides a responsive homepage with licensed cooking footage, occasion journeys, accessible navigation, package search and filtering, booking requests, role-specific dashboards, customer reports, manual admin review flags, reviews, notifications and CaterNest Assistant. The separate API is deployed at https://caternest-server.vercel.app (health: `/health`).
 
-The server includes MongoDB-backed Better Auth, JWKS JWT verification, catalog and booking endpoints, admin role management, basic aggregations, notifications, reviews, Gemini integration, and a seed script. Some workflows have automated integration tests.
+## Important limitations
 
-## Important incomplete work
-
-SSLCommerz sandbox integration has mock tests but still needs real gateway credentials and end-to-end verification. Production OAuth and session configuration, full dashboard features, actual image assets, reviews/notifications UI, comprehensive end-to-end testing, and deployment are **not yet complete**. The 3D hero is built from primitives with a static fallback; final visual and performance testing remain. Do not use this project for real payments or submit it as finished.
+SSLCommerz checkout is sandbox-only and has passed mocked integration tests, not a real gateway transaction. A public callback URL and sandbox credentials are required; uncertain checkout attempts remain locked for manual reconciliation. Google sign-in reaches the Google account screen on the live site; complete interactive Google login and local OAuth callback verification are outstanding. Listings and imagery are illustrative, and availability requires confirmation. A Gemini response can still be incorrect: verify prices and details against the live catalog. No uptime pinger or Render service is configured. Never use this preview for real payments.
 
 ## Environment variables
 
@@ -23,11 +21,11 @@ Use Node.js 20.9 or later. Install dependencies with `npm install`. Copy `.env.e
 
 ## Main dependencies
 
-Next.js, React, TypeScript, Tailwind CSS, Better Auth, Lucide React. Full dependency versions are in `package.json`.
+Next.js, React, TypeScript, Tailwind CSS, Better Auth, Lucide React, Recharts, Sonner, Lenis, GSAP, Framer Motion and React Three Fiber/Drei. The manifest is the authoritative list; not every installed library is used on every route.
 
 ## Deployment and demo credentials
 
-Live URL and demo credentials have not been created yet. Never commit credentials.
+Live client: https://caternest-client.vercel.app. API: https://caternest-server.vercel.app. The demo admin email and password are configured with `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in the server’s ignored `.env`; never commit or publish them. See the server README for deployment and OAuth details.
 
 ### Homepage cooking footage
 
