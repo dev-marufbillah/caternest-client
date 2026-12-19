@@ -10,7 +10,7 @@ The server includes MongoDB-backed Better Auth, JWKS JWT verification, catalog a
 
 ## Important incomplete work
 
-SSLCommerz checkout and verification, production OAuth and session configuration, full dashboard features, 3D hero, actual image assets, reviews/notifications UI, comprehensive end-to-end testing, and deployment are **not yet complete**. Do not use this project for real payments or submit it as finished.
+SSLCommerz sandbox integration has mock tests but still needs real gateway credentials and end-to-end verification. Production OAuth and session configuration, full dashboard features, actual image assets, reviews/notifications UI, comprehensive end-to-end testing, and deployment are **not yet complete**. The 3D hero is built from primitives with a static fallback; final visual and performance testing remain. Do not use this project for real payments or submit it as finished.
 
 ## Environment variables
 
