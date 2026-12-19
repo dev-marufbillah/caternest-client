@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #FBF6EC; color: #1B1B1B; font-family: Arial, sans-serif; }
+::selection { background: #E8A33D; color: #14261C; }
+a:focus-visible, button:focus-visible { outline: 3px solid #C8442F; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@layer components { .eyebrow { @apply text-xs font-bold uppercase tracking-[.2em] text-chili; } .heading { @apply mt-4 font-display text-4xl tracking-tight text-olive md:text-5xl; } }
