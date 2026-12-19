@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {money} from '../lib/api';
+/** Accessible final value is always exposed; visual counting respects motion preferences. */
+export function CountUp({value,currency=false}:{value:number;currency?:boolean}){const [shown,setShown]=useState(value);const ref=useRef<HTMLSpanElement>(null);const formatted=currency?money(value):String(value);useEffect(()=>{if(!ref.current||value===0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let frame=0;let done=false;const node=ref.current;const observer=new IntersectionObserver(entries=>{if(!entries[0]?.isIntersecting||done)return;done=true;observer.disconnect();let start=0;const tick=(time:number)=>{if(!start)start=time;const p=Math.min((time-start)/900,1);setShown(Math.round(value*(1-Math.pow(1-p,3))));if(p<1)frame=requestAnimationFrame(tick)};setShown(0);frame=requestAnimationFrame(tick)},{threshold:.15});observer.observe(node);return()=>{observer.disconnect();cancelAnimationFrame(frame)}},[value]);return <span ref={ref}><span className="sr-only">{formatted}</span><span aria-hidden="true">{currency?money(shown):shown}</span></span>}
