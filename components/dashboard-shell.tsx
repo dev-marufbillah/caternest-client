@@ -2,14 +2,14 @@
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {usePathname,useRouter} from 'next/navigation';
-import {LayoutDashboard,CalendarDays,Package,Users,Tags,CreditCard,UserRound,PanelLeft,Search,LogOut,ExternalLink,ClipboardList,Wallet,CalendarClock,ChevronDown,X} from 'lucide-react';
+import {LayoutDashboard,CalendarDays,Package,Users,Tags,CreditCard,UserRound,PanelLeft,Search,LogOut,ExternalLink,ClipboardList,Wallet,CalendarClock,ChevronDown,X,MessageCircle} from 'lucide-react';
 import {authClient} from '../lib/auth';
 import {clearDashboardCache} from '../lib/dashboard-cache';
 import {Logo} from './logo';
 import {Notifications} from './notifications';
 import {ReceptionScene} from './reception-scene';
 import {DashboardIntro} from './dashboard-intro';
-const routes={admin:[['Overview','',LayoutDashboard],['Bookings','/bookings',ClipboardList],['Packages','/packages',Package],['Categories','/categories',Tags],['Managers','/managers',Users],['Customers','/customers',Users],['Transactions','/transactions',CreditCard],['Profile','/profile',UserRound]],manager:[['Overview','',LayoutDashboard],['Booking requests','/bookings',ClipboardList],['Events','/events',CalendarDays],['Packages','/packages',Package],['Payments','/payments',Wallet],['Transactions','/transactions',CreditCard],['Profile','/profile',UserRound]],customer:[['Overview','',LayoutDashboard],['My bookings','/bookings',CalendarClock],['Explore packages','/packages',Package],['Transactions','/transactions',CreditCard],['Profile','/profile',UserRound]]} as const;
+const routes={admin:[['Overview','',LayoutDashboard],['Bookings','/bookings',ClipboardList],['Packages','/packages',Package],['Categories','/categories',Tags],['Managers','/managers',Users],['Customers','/customers',Users],['Transactions','/transactions',CreditCard],['Messages','/messages',MessageCircle],['Profile','/profile',UserRound]],manager:[['Overview','',LayoutDashboard],['Booking requests','/bookings',ClipboardList],['Events','/events',CalendarDays],['Packages','/packages',Package],['Payments','/payments',Wallet],['Transactions','/transactions',CreditCard],['Profile','/profile',UserRound]],customer:[['Overview','',LayoutDashboard],['My bookings','/bookings',CalendarClock],['Explore packages','/packages',Package],['Transactions','/transactions',CreditCard],['Profile','/profile',UserRound]]} as const;
 type Role=keyof typeof routes;
 export function DashboardShell({children}:{children:React.ReactNode}){
  const path=usePathname(),router=useRouter();const {data:session,isPending}=authClient.useSession();const raw=(session?.user as {role?:string}|undefined)?.role;const pathRole=path.split('/')[2];const role:Role=raw==='admin'||raw==='manager'?raw:raw==='customer'?'customer':pathRole==='admin'||pathRole==='manager'?pathRole:'customer';const items=routes[role];const [open,setOpen]=useState(false),[query,setQuery]=useState('');const toggle=useRef<HTMLButtonElement>(null);const nav=useRef<HTMLElement>(null);const results=query.trim()?items.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase())):[];

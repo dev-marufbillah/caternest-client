@@ -77,3 +77,10 @@ The following illustrative stock photographs are cropped and converted to WebP. 
 - Yan Krukau: [family dinner, 8818660](https://www.pexels.com/photo/people-having-a-conversation-over-dinner-8818660/); [food on table, 8818732](https://www.pexels.com/photo/plates-of-food-on-the-table-8818732/)
 - Shameel mukkath: [rice and meat, 14731626](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-meat-14731626/); [spiced rice, 14731637](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-spices-14731637/)
 - Denys Gromov: [waiter carrying food video, 5820011](https://www.pexels.com/video/close-up-waiter-hands-carrying-food-5820011/). Encoded at 1080p with a still poster; no video download on mobile, save-data, slow connections or reduced motion.
+
+### About and Contact media
+Both videos and their posters are illustrative stock footage, not depictions of CaterNest employees or partners. They are muted and only load as video on suitable connections and motion settings. Each video has been transcoded to 1080p H.264 and has a WebP poster.
+- About: Taryn Elliott, [chefs working in a restaurant kitchen](https://www.pexels.com/video/a-group-of-chefs-busy-working-in-the-restaurant-kitchen-3768941/).
+- Contact: Antoni Shkraba, [customer support worker with headset and computer](https://www.pexels.com/video/a-woman-talking-to-someone-using-a-headset-while-using-a-computer-8048328/).
+- Story photo: Matheus Bertelli, [table setting](https://www.pexels.com/photo/elegant-table-setting-17315407/).
+- Media subject to the [Pexels license](https://www.pexels.com/license/); map by [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), shown as a general reference rather than an office address.
