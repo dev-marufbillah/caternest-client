@@ -1,0 +1,16 @@
+'use client';
+import {useState,useSyncExternalStore} from 'react';
+import Link from 'next/link';
+import {authClient} from '../lib/auth';
+import {DashboardStats} from './dashboard-stats';
+import {OverviewTables} from './overview-tables';
+type Role='admin'|'manager'|'customer';
+const actions:Record<Role,{label:string;href:string}[]>={admin:[{label:'Manage managers',href:'/dashboard/admin/managers'},{label:'Review bookings',href:'/dashboard/admin/bookings'},{label:'Manage categories',href:'/dashboard/admin/categories'},{label:'Manage packages',href:'/dashboard/admin/packages'},{label:'Customers',href:'/dashboard/admin/customers'}],manager:[{label:'Booking requests',href:'/dashboard/manager/bookings'},{label:'Events',href:'/dashboard/manager/events'},{label:'Manage packages',href:'/dashboard/manager/packages'}],customer:[{label:'My bookings',href:'/dashboard/customer/bookings'},{label:'Browse packages',href:'/packages'},{label:'Payment history',href:'/dashboard/customer/transactions'}]};
+const subscribeGreeting=(callback:()=>void)=>{const id=setInterval(callback,60000);return()=>clearInterval(id)};
+const getGreeting=()=>{const hour=new Date().getHours();return hour<12?'Good morning':hour<17?'Good afternoon':'Good evening'};
+export function OverviewPage({role}:{role:Role}){const {data:session,isPending}=authClient.useSession();const actual=(session?.user as {role?:string}|undefined)?.role||'customer';const greeting=useSyncExternalStore(subscribeGreeting,getGreeting,()=> 'Welcome');const [months,setMonths]=useState('12');
+ if(isPending)return <div className="workspace-loading" role="status"><p>Loading dashboard…</p><div className="dashboard-stats-skeleton"><div className="dashboard-stats-skeleton-cards">{[0,1,2,3].map(i=><span key={i}/>)}</div><div className="dashboard-stats-skeleton-charts"><span/><span/></div></div></div>;
+ if(!session||actual!==role)return <div className="overview-access"><h1>Dashboard access required.</h1><p>Please <Link href="/login">sign in</Link> with the right account.</p></div>;
+ const name=role==='admin'?'Admin':role==='manager'?'Manager':session.user.name?.split(' ')[0]||'Guest';
+ return <div className="overview-page"><header className="overview-header"><div className="overview-copy"><p className="overview-kicker">{role.toUpperCase()} WORKSPACE <span>·</span> CATERNEST</p><h1>{greeting}, <em>{name}</em>.</h1><p className="overview-summary">{role==='admin'?'Welcome to your workspace. Manage users and review bookings.':role==='manager'?'Welcome to your workspace. Review requests and keep events on track.':'Welcome to your workspace. Keep your gatherings in one place.'}</p></div><div className="overview-tools"><label>{role==='customer'?'Spending chart period':'Revenue chart period'}<select value={months} onChange={e=>setMonths(e.target.value)}><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option><option value="all">All available months</option></select></label><details className="overview-actions-menu"><summary>Quick actions</summary><div>{actions[role].map(a=><Link key={a.href} href={a.href}>{a.label}</Link>)}<Link href={`/dashboard/${role}/profile`}>Profile</Link></div></details></div></header><DashboardStats months={months}/><OverviewTables role={role}/></div>
+}
