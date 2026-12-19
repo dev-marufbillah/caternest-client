@@ -402,3 +402,34 @@ body:has(.dashboard-shell)>footer{display:none}
 .overview-header:before{right:auto;width:min(700px,70%)}
 @media(max-width:767px){.dashboard-shell>.reception-scene .reception-photo{background-image:url('/images/cafe-team-2560.webp');background-position:65% center;transform:none;animation:none}}
 @media(max-width:600px){.overview-header:before{width:100%;background:linear-gradient(90deg,rgba(14,26,19,.86),rgba(14,26,19,.65) 70%,rgba(14,26,19,.2))}}
+/* Session-only dashboard reveal. No class, no hidden UI: safe without JavaScript. */
+.dashboard-intro-skip{display:none}
+.dashboard-intro-running{--intro-top:1.8s;--intro-sidebar:2.2s;--intro-welcome:2.8s;--intro-kpi:3.2s;--intro-chart:3.8s;--intro-table:4.4s}
+.dashboard-intro-running .dashboard-intro-skip{display:block;position:fixed;z-index:100;right:20px;bottom:20px;padding:10px 15px;border:1px solid #fff;border-radius:999px;background:#1f3d2b;color:white;font-size:12px;font-weight:700}
+@keyframes intro-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-down{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-side{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes intro-zoom-out{from{transform:scale(1.08)}to{transform:scale(1)}}
+.dashboard-intro-running .dashboard-shell>.reception-scene .reception-photo{animation:intro-zoom-out 1.8s cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .dashboard-topbar{animation:intro-down .6s var(--intro-top) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .dashboard-search-wrap{animation:intro-down .55s calc(var(--intro-top) + .12s) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .dashboard-top-actions{animation:intro-down .55s calc(var(--intro-top) + .22s) cubic-bezier(.22,1,.36,1) both}
+@media(min-width:1001px){.dashboard-intro-running .dashboard-sidebar{animation:intro-side .65s var(--intro-sidebar) cubic-bezier(.22,1,.36,1) both}.dashboard-intro-running .dashboard-sidebar nav li{animation:intro-side .5s calc(var(--intro-sidebar) + .12s + var(--i,0)*.06s) cubic-bezier(.22,1,.36,1) both}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(2){--i:1}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(3){--i:2}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(4){--i:3}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(5){--i:4}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(6){--i:5}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(7){--i:6}.dashboard-intro-running .dashboard-sidebar nav li:nth-child(8){--i:7}}
+.dashboard-intro-running .overview-header{animation:intro-up .6s var(--intro-welcome) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .intro-words>span,.dashboard-intro-running .intro-words>em{display:inline-block;animation:intro-up .55s cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .overview-tools{animation:intro-up .55s calc(var(--intro-welcome) + .12s) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .dashboard-kpi{animation:intro-up .6s calc(var(--intro-kpi) + var(--card-index,0)*.1s) cubic-bezier(.22,1,.36,1) both!important}
+.dashboard-intro-running .dashboard-kpi:nth-child(2){--card-index:1}.dashboard-intro-running .dashboard-kpi:nth-child(3){--card-index:2}.dashboard-intro-running .dashboard-kpi:nth-child(4){--card-index:3}
+.dashboard-intro-running :is(.dashboard-chart-grid,.dashboard-popular,.dashboard-stats-skeleton-charts){animation:intro-up .6s var(--intro-chart) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running :is(.dashboard-stats-skeleton-cards,.workspace-loading){animation:intro-up .6s var(--intro-kpi) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .overview-tables{animation:intro-up .6s var(--intro-table) cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .overview-tables tbody tr{animation:intro-up .5s calc(var(--intro-table) + var(--row-index,0)*.06s) cubic-bezier(.22,1,.36,1) both!important}.dashboard-intro-running .overview-tables tbody tr:nth-child(2){--row-index:1}.dashboard-intro-running .overview-tables tbody tr:nth-child(3){--row-index:2}.dashboard-intro-running .overview-tables tbody tr:nth-child(4){--row-index:3}.dashboard-intro-running .overview-tables tbody tr:nth-child(n+5){--row-index:4}
+.dashboard-intro-running :is(.dashboard-signoff,.caternest-assistant){animation:intro-up .5s var(--intro-table) cubic-bezier(.22,1,.36,1) both}
+@media(max-width:767px){.dashboard-intro-running{--intro-top:.65s;--intro-sidebar:.8s;--intro-welcome:1s;--intro-kpi:1.25s;--intro-chart:1.5s;--intro-table:1.75s}.dashboard-intro-running .dashboard-shell>.reception-scene .reception-photo{animation-duration:.65s}}
+@media(prefers-reduced-motion:reduce){.dashboard-intro-running :is(.dashboard-shell *, .caternest-assistant){animation:none!important}.dashboard-intro-running .dashboard-intro-skip{display:none}}
+@keyframes dashboard-fast-return{from{opacity:.96}to{opacity:1}}
+html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashboard-kpi,.dashboard-panel,.workspace-table tbody tr){animation:dashboard-fast-return .3s ease-out both}
+@media(prefers-reduced-motion:reduce){html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashboard-kpi,.dashboard-panel,.workspace-table tbody tr){animation:none}}
+.dashboard-intro-running .dashboard-intro-skip{top:20px;bottom:auto}
+.dashboard-intro-running .caternest-assistant{pointer-events:none}
+.dashboard-intro-running .dashboard-shell.is-detail .dashboard-content{animation:intro-up .6s var(--intro-welcome) cubic-bezier(.22,1,.36,1) both}
