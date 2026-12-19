@@ -1,12 +1,12 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-/** A decorative stock photograph; motion is disabled for mobile, reduced motion and data saving. */
-export function ReceptionScene({className=''}:{className?:string}){
- const [paused,setPaused]=useState(false);const scene=useRef<HTMLDivElement>(null);
- useEffect(()=>{const c=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string;addEventListener?:(type:string,listener:()=>void)=>void;removeEventListener?:(type:string,listener:()=>void)=>void}}).connection;const media=matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');let frame=0,x=0,y=0;
- const update=()=>{const stop=document.hidden||!!c?.saveData||/2g|3g/.test(c?.effectiveType||'');setPaused(stop);if(stop||!media.matches){scene.current?.style.setProperty('--scene-x','0px');scene.current?.style.setProperty('--scene-y','0px')}};
- const paint=()=>{frame=0;if(!scene.current||!media.matches||document.hidden||c?.saveData||/2g|3g/.test(c?.effectiveType||''))return;scene.current.style.setProperty('--scene-x',`${x.toFixed(1)}px`);scene.current.style.setProperty('--scene-y',`${(y+Math.min(window.scrollY,900)*.004).toFixed(1)}px`)};
- const move=(e:PointerEvent)=>{if(!media.matches)return;x=(e.clientX/window.innerWidth-.5)*8;y=(e.clientY/window.innerHeight-.5)*6;if(!frame)frame=requestAnimationFrame(paint)};const scroll=()=>{if(!frame)frame=requestAnimationFrame(paint)};
- update();document.addEventListener('visibilitychange',update);media.addEventListener('change',update);c?.addEventListener?.('change',update);window.addEventListener('pointermove',move,{passive:true});window.addEventListener('scroll',scroll,{passive:true});return()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',update);media.removeEventListener('change',update);c?.removeEventListener?.('change',update);window.removeEventListener('pointermove',move);window.removeEventListener('scroll',scroll)}},[]);
- return <div ref={scene} className={`reception-scene ${paused?'is-paused':''} ${className}`} aria-hidden="true"><div className="reception-parallax"><div className="reception-photo"/></div><div className="reception-overlay"/></div>
+type Scene='admin'|'manager'|'customer'|'auth';
+type NetworkInformation={saveData?:boolean;effectiveType?:string;addEventListener?:(type:string,listener:()=>void)=>void;removeEventListener?:(type:string,listener:()=>void)=>void};
+/** Decorative motion is opt-in after capability checks; poster is the same clip's first frame. */
+export function ReceptionScene({className='',variant='auth'}:{className?:string;variant?:Scene}){
+ const clip=variant==='manager'||variant==='auth'?'desk':'office';
+ const [allowed,setAllowed]=useState(false);const [failed,setFailed]=useState(false);const video=useRef<HTMLVideoElement>(null);
+ useEffect(()=>{const connection=(navigator as Navigator&{connection?:NetworkInformation}).connection;const motion=matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');const update=()=>setAllowed(motion.matches&&!connection?.saveData&&!/slow-2g|2g|3g/.test(connection?.effectiveType||''));update();motion.addEventListener('change',update);connection?.addEventListener?.('change',update);return()=>{motion.removeEventListener('change',update);connection?.removeEventListener?.('change',update)}},[]);
+ useEffect(()=>{const update=()=>{const el=video.current;if(!el)return;if(document.hidden||!allowed||failed)el.pause();else void el.play().catch((error:unknown)=>{if(error instanceof DOMException&&error.name==='NotAllowedError')setFailed(true)})};update();document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update)},[allowed,failed,clip]);
+ return <div className={`reception-scene ${className}`} aria-hidden="true"><div className="reception-parallax"><video key={`${clip}-${allowed&&!failed?'video':'poster'}`} ref={video} className="reception-video" poster={`/videos/${clip}-poster.webp`} autoPlay muted loop playsInline preload={allowed&&!failed?'auto':'none'}>{allowed&&!failed&&<><source src={`/videos/${clip}.webm`} type="video/webm"/><source src={`/videos/${clip}.mp4`} type="video/mp4" onError={()=>setFailed(true)}/></>}</video></div><div className="reception-overlay"/></div>
 }

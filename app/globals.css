@@ -410,7 +410,7 @@ body:has(.dashboard-shell)>footer{display:none}
 @keyframes intro-down{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes intro-side{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
 @keyframes intro-zoom-out{from{transform:scale(1.08)}to{transform:scale(1)}}
-.dashboard-intro-running .dashboard-shell>.reception-scene .reception-photo{animation:intro-zoom-out 1.8s cubic-bezier(.22,1,.36,1) both}
+.dashboard-intro-running .dashboard-shell>.reception-scene .reception-video{animation:intro-zoom-out 1.8s cubic-bezier(.22,1,.36,1) both}
 .dashboard-intro-running .dashboard-topbar{animation:intro-down .6s var(--intro-top) cubic-bezier(.22,1,.36,1) both}
 .dashboard-intro-running .dashboard-search-wrap{animation:intro-down .55s calc(var(--intro-top) + .12s) cubic-bezier(.22,1,.36,1) both}
 .dashboard-intro-running .dashboard-top-actions{animation:intro-down .55s calc(var(--intro-top) + .22s) cubic-bezier(.22,1,.36,1) both}
@@ -425,7 +425,7 @@ body:has(.dashboard-shell)>footer{display:none}
 .dashboard-intro-running .overview-tables{animation:intro-up .6s var(--intro-table) cubic-bezier(.22,1,.36,1) both}
 .dashboard-intro-running .overview-tables tbody tr{animation:intro-up .5s calc(var(--intro-table) + var(--row-index,0)*.06s) cubic-bezier(.22,1,.36,1) both!important}.dashboard-intro-running .overview-tables tbody tr:nth-child(2){--row-index:1}.dashboard-intro-running .overview-tables tbody tr:nth-child(3){--row-index:2}.dashboard-intro-running .overview-tables tbody tr:nth-child(4){--row-index:3}.dashboard-intro-running .overview-tables tbody tr:nth-child(n+5){--row-index:4}
 .dashboard-intro-running :is(.dashboard-signoff,.caternest-assistant){animation:intro-up .5s var(--intro-table) cubic-bezier(.22,1,.36,1) both}
-@media(max-width:767px){.dashboard-intro-running{--intro-top:.65s;--intro-sidebar:.8s;--intro-welcome:1s;--intro-kpi:1.25s;--intro-chart:1.5s;--intro-table:1.75s}.dashboard-intro-running .dashboard-shell>.reception-scene .reception-photo{animation-duration:.65s}}
+@media(max-width:767px){.dashboard-intro-running{--intro-top:.65s;--intro-sidebar:.8s;--intro-welcome:1s;--intro-kpi:1.25s;--intro-chart:1.5s;--intro-table:1.75s}.dashboard-intro-running .dashboard-shell>.reception-scene .reception-video{animation-duration:.65s}}
 @media(prefers-reduced-motion:reduce){.dashboard-intro-running :is(.dashboard-shell *, .caternest-assistant){animation:none!important}.dashboard-intro-running .dashboard-intro-skip{display:none}}
 @keyframes dashboard-fast-return{from{opacity:.96}to{opacity:1}}
 html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashboard-kpi,.dashboard-panel,.workspace-table tbody tr){animation:dashboard-fast-return .3s ease-out both}
@@ -433,3 +433,7 @@ html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashbo
 .dashboard-intro-running .dashboard-intro-skip{top:20px;bottom:auto}
 .dashboard-intro-running .caternest-assistant{pointer-events:none}
 .dashboard-intro-running .dashboard-shell.is-detail .dashboard-content{animation:intro-up .6s var(--intro-welcome) cubic-bezier(.22,1,.36,1) both}
+/* Decorative video and its own first-frame poster replace all stock-photo backgrounds. */
+.reception-scene .reception-parallax{position:absolute;inset:0;transform:none;scale:1}
+.reception-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:none}
+.auth-scene-wrap .reception-overlay{background:rgba(14,26,19,.08)}

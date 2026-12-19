@@ -47,11 +47,14 @@ The following illustrative photographs are used for the Occasion Journey, under 
 - Family: Snapwire, [Heart Shaped Bread Beside Stainless Steel Fork](https://www.pexels.com/photo/no-person-food-traditional-table-65060/).
 - Food detail: Olga Lioncat, [Delicious Served on Buffet Table](https://www.pexels.com/photo/delicious-served-on-buffet-table-7245480/).
 
-### Dashboard reception artwork and fonts
+### Dashboard fonts
 
-The dashboard and authentication background is a photograph by Kampus Production: [Woman using a laptop at a café counter](https://www.pexels.com/photo/woman-in-beige-long-sleeves-using-a-laptop-6684764/), provided under the [Pexels License](https://www.pexels.com/license/). The dashboard uses an unblurred, fixed full-screen photograph and a 20% cream tint; only the translucent content panels use backdrop blur. Mobile uses [a portrait of a barista with a laptop](https://www.pexels.com/photo/concentrated-barista-using-laptop-at-workplace-4349961/) by Ketut Subiyanto, also under the [Pexels License](https://www.pexels.com/license/). Free stock videos were reviewed but did not match the requested scene; desktop uses slow Ken Burns and limited pointer/scroll parallax instead. Motion is disabled on mobile, reduced-motion and data-saving connections. Authentication pages retain their subtler treatment. Motion pauses on hidden tabs and slow/data-saving connections; mobile, touch and reduced-motion settings use a still image. No video is loaded. Inter and Playfair Display are distributed under SIL Open Font License 1.1; license texts are in `public/fonts/`.
+Inter and Playfair Display are distributed under SIL Open Font License 1.1; license texts are in `public/fonts/`.
 
 ### Isolated dashboard QA fixtures
 `node scripts/generate-dashboard-demo.mjs > /tmp/caternest-dashboard-demo.json` creates a clearly labelled synthetic 12-month fixture for mock browser tests. It only writes JSON to stdout and never connects to MongoDB or inserts bookings, payments, reviews, or revenue into any database. Never import those demo records into production.
 
-Dashboard photo: Ketut Subiyanto, [Happy diverse colleagues working on laptop](https://www.pexels.com/photo/happy-diverse-colleagues-working-on-laptop-4350084/), original 5842 × 3895, Pexels free license; resized to 2560 px wide without upscaling.
+### Decorative office video credits
+- Admin and Customer: [A Woman Working On The Computer In An Office](https://www.pexels.com/video/a-woman-working-on-the-computer-in-an-office-3044764/) by fauxels (Pexels).
+- Manager, Login and Register: [A woman sitting at a desk in front of a computer](https://www.pexels.com/video/a-woman-sitting-at-a-desk-in-front-of-a-computer-6172657/) by RDNE Stock project (Pexels).
+- Both are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed and crossfaded for looping, without sound, encoded as 1080p H.264 and VP9. The poster for each is the first frame of that same processed clip. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs.
