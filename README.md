@@ -61,3 +61,19 @@ Inter and Playfair Display are distributed under SIL Open Font License 1.1; lice
 
 ### First-entry loader video
 - [Two people walking through a restaurant](https://www.pexels.com/video/two-people-walking-through-a-restaurant-with-a-table-27967697/) by Orhan Pergel, used and trimmed under the [Pexels License](https://www.pexels.com/license/). The video shows patrons entering a café, not an endorsement by the people or venue. The 1080p muted excerpt is loaded only for the first entry on suitable desktop connections; the poster is its first frame.
+
+### Package imagery and service video
+The following illustrative stock photographs are cropped and converted to WebP. They are examples, not photographs of specific CaterNest partners or their actual dishes. [Pexels license](https://www.pexels.com/license/) permits free use subject to its terms.
+
+- Craig Adderley: [wedding table, 2306281](https://www.pexels.com/photo/tables-with-flower-decors-2306281/)
+- Matheus Bertelli: [wedding reception, 16120244](https://www.pexels.com/photo/tables-at-wedding-reception-venue-16120244/); [table setting, 17315407](https://www.pexels.com/photo/elegant-table-setting-17315407/)
+- Mikhail Nilov: [office lunch, 8102212](https://www.pexels.com/photo/smiling-colleagues-eating-in-kitchen-at-office-8102212/)
+- Karolina Grabowska: [catering table, 6222](https://www.pexels.com/photo/lunch-table-iii-6222/)
+- Jonathan Borba: [dessert table, 5610325](https://www.pexels.com/photo/festive-table-with-sweets-and-cake-5610325/)
+- Alexander Mass: [celebration desserts, 33038492](https://www.pexels.com/photo/colorful-dessert-table-at-an-outdoor-celebration-33038492/)
+- Natalia S: [picnic kebab, 25463409](https://www.pexels.com/photo/kebab-on-a-plate-during-picnic-25463409/)
+- Ron Lach: [picnic table, 10024438](https://www.pexels.com/photo/food-and-drinking-water-on-a-picnic-table-10024438/)
+- Muhammad Khawar Nazir: [meal spread, 35552990](https://www.pexels.com/photo/delicious-indian-meal-spread-with-rice-and-sides-35552990/)
+- Yan Krukau: [family dinner, 8818660](https://www.pexels.com/photo/people-having-a-conversation-over-dinner-8818660/); [food on table, 8818732](https://www.pexels.com/photo/plates-of-food-on-the-table-8818732/)
+- Shameel mukkath: [rice and meat, 14731626](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-meat-14731626/); [spiced rice, 14731637](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-spices-14731637/)
+- Denys Gromov: [waiter carrying food video, 5820011](https://www.pexels.com/video/close-up-waiter-hands-carrying-food-5820011/). Encoded at 1080p with a still poster; no video download on mobile, save-data, slow connections or reduced motion.
