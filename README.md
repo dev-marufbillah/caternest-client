@@ -1,15 +1,29 @@
-# CaterNest client
+# CaterNest
 
-CaterNest is a catering service management platform. This repository currently contains the initial responsive Next.js design system and public landing page. Authentication, booking, payments, AI, dashboards and production deployment are not implemented yet.
+CaterNest is an in-progress catering service management platform connecting customers with catering partners. **It is not production-ready or deployed.**
 
-## Local development
+## Current scope
 
-Requires Node.js 20+. Copy `.env.example` to `.env.local`, run `npm install`, then `npm run dev`. The local site is at http://localhost:3000.
+The Next.js client includes a responsive home page, package search and detail pages, session-aware navigation, email and Google sign-in forms, booking request and list interfaces, basic role-specific workspaces, and the CaterNest Assistant chat interface. Features depend on the separate CaterNest server.
 
-## Configuration
+The server includes MongoDB-backed Better Auth, JWKS JWT verification, catalog and booking endpoints, admin role management, basic aggregations, notifications, reviews, Gemini integration, and a seed script. Some workflows have automated integration tests.
 
-- `NEXT_PUBLIC_API_URL`: Express API base URL.
+## Important incomplete work
 
-## Stack
+SSLCommerz checkout and verification, production OAuth and session configuration, full dashboard features, 3D hero, actual image assets, reviews/notifications UI, comprehensive end-to-end testing, and deployment are **not yet complete**. Do not use this project for real payments or submit it as finished.
 
-Next.js, React, TypeScript, Tailwind CSS, lucide-react. More dependencies will be added as functionality is built.
+## Environment variables
+
+- `NEXT_PUBLIC_API_URL`: public base URL of the Express API.
+
+## Local setup
+
+Use Node.js 20.9 or later. Install dependencies with `npm install`. Copy `.env.example` to `.env.local`, configure the API URL, and run `npm run dev`. Configure and run the server separately. Run `npm run lint`, `npm run typecheck`, and `npm run build` for checks.
+
+## Main dependencies
+
+Next.js, React, TypeScript, Tailwind CSS, Better Auth, Lucide React. Full dependency versions are in `package.json`.
+
+## Deployment and demo credentials
+
+Live URL and demo credentials have not been created yet. Never commit credentials.
