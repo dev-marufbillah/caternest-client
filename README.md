@@ -8,7 +8,7 @@ The Next.js client provides a responsive homepage with licensed cooking footage,
 
 ## Important limitations
 
-SSLCommerz checkout is sandbox-only and has passed mocked integration tests, not a real gateway transaction. A public callback URL and sandbox credentials are required; uncertain checkout attempts remain locked for manual reconciliation. Google sign-in reaches the Google account screen on the live site; complete interactive Google login and local OAuth callback verification are outstanding. Listings and imagery are illustrative, and availability requires confirmation. A Gemini response can still be incorrect: verify prices and details against the live catalog. No uptime pinger or Render service is configured. Never use this preview for real payments.
+Payment checkout is sandbox-only: no real money is transferred. A public callback URL and sandbox credentials are required; uncertain checkout attempts remain locked for manual reconciliation. Google sign-in reaches the Google account screen on the live site; complete interactive Google login and local OAuth callback verification are outstanding. Listings and imagery are illustrative, and availability requires confirmation. A Gemini response can still be incorrect: verify prices and details against the live catalog. No uptime pinger or Render service is configured. Never use this preview for real payments.
 
 ## Environment variables
 
