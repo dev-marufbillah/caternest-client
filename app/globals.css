@@ -558,3 +558,6 @@ body:has(.home-page)>footer.site-footer :is(h2,label){color:#e7c47e}
 .site-header,.dashboard-topbar{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .site-header[data-scroll-hidden],.dashboard-topbar[data-scroll-hidden]{transform:translateY(-120%);opacity:0}
 @media(prefers-reduced-motion:reduce){.site-loader-running.site-loader-exit .site-loading-screen{transform:none;opacity:1}.site-loader-running.site-loader-fade .site-loading-screen{transform:none;opacity:0;transition:opacity .15s ease!important}.site-loader-exit .site-loader-center{transform:none}.site-home-reveal body:has(.home-page)>header.site-header,.site-home-reveal .home-hero-copy>h1,.site-home-reveal .home-hero-description,.site-home-reveal .home-actions,.site-home-reveal .cooking-background{animation:none!important}.site-header[data-scroll-hidden],.dashboard-topbar[data-scroll-hidden]{transform:none;opacity:0}}
+/* The shared observer owns scroll reveals; preserve the existing session intro. */
+html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashboard-kpi,.dashboard-panel,.workspace-table tbody tr){animation:none}
+.auth-scene-wrap>.mx-auto{animation:none}
