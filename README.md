@@ -84,3 +84,6 @@ Both videos and their posters are illustrative stock footage, not depictions of 
 - Contact: Antoni Shkraba, [customer support worker with headset and computer](https://www.pexels.com/video/a-woman-talking-to-someone-using-a-headset-while-using-a-computer-8048328/).
 - Story photo: Matheus Bertelli, [table setting](https://www.pexels.com/photo/elegant-table-setting-17315407/).
 - Media subject to the [Pexels license](https://www.pexels.com/license/); map by [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), shown as a general reference rather than an office address.
+
+### Package detail backgrounds
+Illustrative scenes, not footage of the listed caterer. Wedding: [Andrey Kirievskiy, wedding reception](https://www.pexels.com/video/table-set-up-and-arrangements-for-a-wedding-reception-3122106/). Other categories currently use the previously credited Denys Gromov service video. Both are used under the [Pexels license](https://www.pexels.com/license/); the 720p wedding clip is muted and disabled in favour of its poster on mobile, slow connections and reduced motion.

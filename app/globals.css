@@ -535,3 +535,13 @@ body:has(.home-page)>footer.site-footer :is(h2,label){color:#e7c47e}
 @media(max-width:800px){.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.site-footer .footer-grid{grid-template-columns:1fr;padding:48px 24px;gap:35px}.site-footer .footer-bottom{padding:22px 24px;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){.site-header,.dashboard-topbar{transition:opacity .15s ease!important}.site-header[data-scroll-hidden],.dashboard-topbar[data-scroll-hidden]{transform:none;opacity:0}}
+/* Package detail scenery stays clear; text and booking use opaque surfaces. */
+.package-detail-page{position:relative;isolation:isolate;min-height:65vh}
+.package-detail-page .reception-overlay{background:rgba(15,27,18,.18)}
+.package-detail-wrap{max-width:1280px;margin:auto;padding:0 28px 54px}
+.package-detail-hero{min-height:280px;padding:45px 32px;color:#fff;text-shadow:0 2px 14px #000a;background:linear-gradient(90deg,rgba(12,27,18,.79),rgba(12,27,18,.30),transparent);border-radius:22px}
+.package-detail-hero>a{font-size:13px;font-weight:700;color:#fff}.package-detail-hero>p{margin-top:35px;color:#ffe1a6;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.package-detail-hero h1{margin:12px 0 15px;font:400 clamp(2.7rem,5vw,4.8rem)/1.08 'Playfair Home',Georgia,serif}.package-detail-hero>span{font-size:15px}
+.package-detail-primary{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:28px;margin-top:30px;background:rgba(255,253,248,.97);border-radius:24px;box-shadow:0 12px 30px #10211926}
+.package-detail-copy{padding:10px}.package-detail-copy h2,.package-detail-panel h2{font:400 clamp(2rem,3vw,3rem)/1.15 'Playfair Home',Georgia,serif;color:#1f3d2b;margin-top:12px}
+.package-detail-sections{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:24px}.package-detail-panel{padding:28px;background:rgba(255,253,248,.97);border-radius:24px;box-shadow:0 12px 30px #10211926}
+@media(max-width:767px){.package-detail-wrap{padding:0 20px 50px}.package-detail-hero{min-height:235px;padding:32px 22px}.package-detail-hero>p{margin-top:30px}.package-detail-primary,.package-detail-sections{grid-template-columns:1fr}.package-detail-primary{gap:20px;padding:18px}.package-detail-panel{padding:22px}}
