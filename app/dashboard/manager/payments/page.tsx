@@ -1,1 +1,2 @@
-import {Transactions} from '../../../../components/transactions';export default function Page(){return <Transactions role='manager'/>}
+import {PaymentWorkspace} from '../../../../components/payment-workspace';
+export default function Page(){return <PaymentWorkspace role="manager"/>}

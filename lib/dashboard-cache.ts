@@ -2,7 +2,7 @@
 import {mutate} from 'swr';
 import {authClient} from './auth';
 import {API} from './api';
-export type Stats={statuses:{_id:string;count:number}[];popular:{_id:string;name:string;count:number}[];monthly:{_id:string;revenue:number}[];awaiting:{count:number;amount:number};totalPackages:number;customers:number;managers:number;trends?:{bookings:{current:number;previous:number};packages:{current:number;previous:number}}};
+export type Stats={statuses:{_id:string;count:number}[];popular:{_id:string;name:string;count:number}[];monthly:{_id:string;revenue:number}[];sandboxMonthly?:{_id:string;revenue:number}[];awaiting:{count:number;amount:number};totalPackages:number;customers:number;managers:number;trends?:{bookings:{current:number;previous:number};packages:{current:number;previous:number}}};
 type Identity={id:string;role?:string};
 export const statsKey=(user:Identity)=>`dashboard-stats:${user.id}:${user.role||'customer'}`;
 const prefix='caternest-cache:';let generation=0;const prefetchTimes=new Map<string,number>();
