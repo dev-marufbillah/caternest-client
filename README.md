@@ -1,31 +1,54 @@
-# CaterNest
+# CaterNest client
 
-CaterNest is an in-progress catering service management platform connecting customers with catering partners. The current preview is deployed at https://caternest-client.vercel.app; it is not ready for real payments.
+CaterNest is a catering marketplace and booking dashboard connecting customers with catering managers. This repository contains the Next.js frontend. **Payments are sandbox-only; no real money is transferred.**
 
-## Current scope
+- Live client: https://caternest-client.vercel.app
+- Live API / health: https://caternest-server.vercel.app/api/health
+- Server repository: https://github.com/dev-marufbillah/caternest-server
+- Client repository: https://github.com/dev-marufbillah/caternest-client
+- Repository access depends on the owner’s GitHub visibility settings.
 
-The Next.js client provides a responsive homepage with licensed cooking footage, occasion journeys, accessible navigation, package search and filtering, booking requests, role-specific dashboards, customer reports, manual admin review flags, reviews, notifications and CaterNest Assistant. The separate API is deployed at https://caternest-server.vercel.app (health: `/health`).
+## Features and role flows
 
-## Important limitations
+- Public: responsive home, search/category/price filters, sorting and pagination, package details, About, Contact, login/register and a custom 404.
+- Customer: request a booking, check status, pay confirmed or later eligible bookings in the ShurjoPay sandbox, view payments and printable records, submit one review after completion and payment, manage profile and notifications.
+- Manager: maintain own packages, handle booking transitions and view own payment records.
+- Admin: manage users/roles and categories, oversee bookings and payments, manually flag bookings for review, and see overview charts.
+- UI: role-scoped dashboards, accessible reduced-motion fallback, a one-per-tab-session loader, navigation and scroll reveal. CaterNest Assistant sends requests to the server; the Gemini key is never shipped to the browser.
+- Payment charts and summary figures distinguish sandbox from real revenue. Demo payment fixtures are local-only, simulated, and are not provider-verified.
 
-Payment checkout is sandbox-only: no real money is transferred. A public callback URL and sandbox credentials are required; uncertain checkout attempts remain locked for manual reconciliation. Google sign-in reaches the Google account screen on the live site; complete interactive Google login and local OAuth callback verification are outstanding. Listings and imagery are illustrative, and availability requires confirmation. A Gemini response can still be incorrect: verify prices and details against the live catalog. No uptime pinger or Render service is configured. Never use this preview for real payments.
+## Stack and npm dependencies
+
+Next.js App Router, React, TypeScript, Tailwind CSS and Better Auth. UI packages include Lucide React, Recharts, Sonner, Lenis, GSAP, Motion / Framer Motion and React Three Fiber/Drei. `package.json` and lockfile are the authoritative list; not every dependency is used on every page. The API uses Express, MongoDB, Zod and JOSE.
 
 ## Environment variables
 
-- `NEXT_PUBLIC_API_URL`: leave empty to use the same-origin API proxy.
-- `API_PROXY_TARGET`: server-side API origin, such as the Render service URL.
+Copy `.env.example` to `.env.local`. Names only (do not commit values):
 
-## Local setup
+- `NEXT_PUBLIC_API_URL` — leave empty to use the same-origin proxy.
+- `API_PROXY_TARGET` — backend origin for the Next.js server-side proxy; local default is `http://127.0.0.1:4000`.
 
-Use Node.js 20.9 or later. Install dependencies with `npm install`. Copy `.env.example` to `.env.local`, configure the API URL, and run `npm run dev`. Configure and run the server separately. Run `npm run lint`, `npm run typecheck`, and `npm run build` for checks.
+Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in the separate server project; see its `.env.example` and README. Never put server secrets in a `NEXT_PUBLIC_` variable.
 
-## Main dependencies
+## Local development and tests
 
-Next.js, React, TypeScript, Tailwind CSS, Better Auth, Lucide React, Recharts, Sonner, Lenis, GSAP, Framer Motion and React Three Fiber/Drei. The manifest is the authoritative list; not every installed library is used on every route.
+1. Install Node.js 20.9+ and start a local MongoDB server.
+2. Configure and start the server according to its README, including the exact local client origin and matching Better Auth/JWKS URLs.
+3. Run `npm install`, copy and configure `.env.local`, then run `npm run dev`.
+4. Run `npm run typecheck`, `npm run lint`, and `npm run build`. For server tests run `npm test` from the server repository.
+5. Use a test customer to request a package, sign in as its manager to confirm, initiate sandbox checkout as the customer, then advance the booking to Completed before writing a review. No real payment occurs. Use the seeded admin and manager credentials from server environment configuration, not from source control.
 
-## Deployment and demo credentials
+## Known limitations
 
-Live client: https://caternest-client.vercel.app. API: https://caternest-server.vercel.app. The demo admin email and password are configured with `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in the server’s ignored `.env`; never commit or publish them. See the server README for deployment and OAuth details.
+- The ShurjoPay shared sandbox is not a real-money payment integration. Server-side provider verification is required; an uncertain attempt remains locked for manual reconciliation. Provider-originated IPN delivery has not been verified.
+- Google OAuth requires correctly configured Google Cloud origins and redirect URI and a real user to approve interactive login. The full Google login has not been independently verified.
+- Serverless in-memory rate limiting is per instance, not a shared production abuse-control solution. There is a health endpoint but no external uptime pinger configured. The live services run on Vercel, not Render.
+- Stock photographs and videos are illustrative and do not imply a partner endorsement. Contact details, office location, newsletter and official social accounts are not published. Verify AI suggestions and package availability.
+- The admin account and passwords are configured outside Git. Do not put credentials into a README, issue, screenshot, or public repository. Rotate any credential that has been exposed.
+
+## Media sources and licences
+
+All video is muted. Responsive clients use static posters for mobile, reduced-motion and constrained connections. The video asset total is approximately 13 MiB at this revision; see the items below. Pexels images/videos are illustrative and subject to the linked licence. Font licence files are included in `public/fonts/`.
 
 ### Homepage cooking footage
 
@@ -56,11 +79,11 @@ Inter and Playfair Display are distributed under SIL Open Font License 1.1; lice
 
 ### Decorative office video credits
 - Admin, Manager and Customer: [A Woman Using a Laptop at Work](https://www.pexels.com/video/a-woman-using-a-laptop-at-work-8178937/) by Cedric Fauntleroy (Pexels).
-- Login and Register: [Woman Entering Building](https://www.pexels.com/video/woman-entering-building-10238036/) by Josh Tavernier / iCapture Media (Pexels), trimmed to a 1080p H.264 loop (3.4 MB); poster is an early frame showing the subject.
-- These clips are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed for looping without sound; dashboard footage uses H.264 and VP9. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs. The depicted people do not endorse CaterNest.
+- Login and Register: [Woman Entering Building](https://www.pexels.com/video/woman-entering-building-10238036/) by Josh Tavernier / iCapture Media (Pexels), trimmed to a muted 720p H.264 loop (about 566 KiB); poster is an early frame showing the subject.
+- These clips are used under the [Pexels free license](https://www.pexels.com/license/). Clips are trimmed for looping without sound; dashboard footage uses H.264. Videos are not requested for mobile, reduced-motion or data-saving/slow connections, and pause in background tabs. The depicted people do not endorse CaterNest.
 
 ### First-entry loader video
-- [Two people walking through a restaurant](https://www.pexels.com/video/two-people-walking-through-a-restaurant-with-a-table-27967697/) by Orhan Pergel, used and trimmed under the [Pexels License](https://www.pexels.com/license/). The video shows patrons entering a café, not an endorsement by the people or venue. The 1080p muted excerpt is loaded only for the first entry on suitable desktop connections; the poster is its first frame.
+- [Two people walking through a restaurant](https://www.pexels.com/video/two-people-walking-through-a-restaurant-with-a-table-27967697/) by Orhan Pergel, used and trimmed under the [Pexels License](https://www.pexels.com/license/). The video shows patrons entering a café, not an endorsement by the people or venue. The 720p muted excerpt is loaded only for the first entry on suitable desktop connections; the poster is its first frame.
 
 ### Package imagery and service video
 The following illustrative stock photographs are cropped and converted to WebP. They are examples, not photographs of specific CaterNest partners or their actual dishes. [Pexels license](https://www.pexels.com/license/) permits free use subject to its terms.
@@ -76,10 +99,10 @@ The following illustrative stock photographs are cropped and converted to WebP. 
 - Muhammad Khawar Nazir: [meal spread, 35552990](https://www.pexels.com/photo/delicious-indian-meal-spread-with-rice-and-sides-35552990/)
 - Yan Krukau: [family dinner, 8818660](https://www.pexels.com/photo/people-having-a-conversation-over-dinner-8818660/); [food on table, 8818732](https://www.pexels.com/photo/plates-of-food-on-the-table-8818732/)
 - Shameel mukkath: [rice and meat, 14731626](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-meat-14731626/); [spiced rice, 14731637](https://www.pexels.com/photo/a-plate-of-rice-with-vegetables-and-spices-14731637/)
-- Denys Gromov: [waiter carrying food video, 5820011](https://www.pexels.com/video/close-up-waiter-hands-carrying-food-5820011/). Encoded at 1080p with a still poster; no video download on mobile, save-data, slow connections or reduced motion.
+- Denys Gromov: [waiter carrying food video, 5820011](https://www.pexels.com/video/close-up-waiter-hands-carrying-food-5820011/). Encoded at 720p with a still poster; no video download on mobile, save-data, slow connections or reduced motion.
 
 ### About and Contact media
-Both videos and their posters are illustrative stock footage, not depictions of CaterNest employees or partners. They are muted and only load as video on suitable connections and motion settings. Each video has been transcoded to 1080p H.264 and has a WebP poster.
+Both videos and their posters are illustrative stock footage, not depictions of CaterNest employees or partners. They are muted and only load as video on suitable connections and motion settings. Each video has been transcoded to 720p H.264 and has a WebP poster.
 - About: Taryn Elliott, [chefs working in a restaurant kitchen](https://www.pexels.com/video/a-group-of-chefs-busy-working-in-the-restaurant-kitchen-3768941/).
 - Contact: Antoni Shkraba, [customer support worker with headset and computer](https://www.pexels.com/video/a-woman-talking-to-someone-using-a-headset-while-using-a-computer-8048328/).
 - Story photo: Matheus Bertelli, [table setting](https://www.pexels.com/photo/elegant-table-setting-17315407/).
