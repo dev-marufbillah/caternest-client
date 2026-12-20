@@ -42,7 +42,7 @@ Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in
 
 - The ShurjoPay shared sandbox is not a real-money payment integration. Server-side provider verification is required; an uncertain attempt remains locked for manual reconciliation. Provider-originated IPN delivery has not been verified.
 - Google OAuth requires correctly configured Google Cloud origins and redirect URI and a real user to approve interactive login. The full Google login has not been independently verified.
-- Serverless in-memory rate limiting is per instance, not a shared production abuse-control solution. There is a health endpoint but no external uptime pinger configured. The live services run on Vercel, not Render.
+- Serverless in-memory rate limiting is per instance, not a shared production abuse-control solution. The server repository includes a 15-minute GitHub Actions health check; schedules can be delayed and do not prevent Vercel cold starts. Configure independent alerts if uptime matters. The live services run on Vercel, not Render.
 - Stock photographs and videos are illustrative and do not imply a partner endorsement. Contact details, office location, newsletter and official social accounts are not published. Verify AI suggestions and package availability.
 - The admin account and passwords are configured outside Git. Do not put credentials into a README, issue, screenshot, or public repository. Rotate any credential that has been exposed.
 
