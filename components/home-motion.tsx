@@ -9,6 +9,7 @@ export function HomeMotion(){
   if(!root||preference.matches)return;
   let disposed=false;let stopSmooth:(()=>void)|undefined;let observer:IntersectionObserver|undefined;let mutations:MutationObserver|undefined;let fallback:ReturnType<typeof setTimeout>|undefined;
   const activeAnimations: {complete:()=>void}[]=[];
+  const initialLoader=document.documentElement.classList.contains('site-loader-running');
   const mobile=window.matchMedia('(max-width: 767px)').matches;
   const easing=[.22,1,.36,1] as [number,number,number,number];
   const run=async()=>{
@@ -17,7 +18,7 @@ export function HomeMotion(){
    const seen=new WeakSet<Element>();
    const selector='.home-kicker, .home-section:not(.journey-section) h2, .home-hero-description, .home-intro, .home-aside, .home-actions > a, .home-scroll, .home-text-link, .home-step, .home-package:not(.home-skeleton), .home-time-card, .home-reason, .home-occasion-list a, .home-reviews blockquote, .home-partner h2, .home-partner p:not(.home-kicker), .home-partner > a, .journey-copy .home-kicker, .journey-word, .journey-copy > p:not(.home-kicker), .journey-photos figure, .journey-package, .journey-service, .journey-highlights li, .review-word, .review-star';
    const reveal=(element:HTMLElement,index:number)=>{
-    if(seen.has(element))return;seen.add(element);if(mobile&&element.classList.contains('home-hero-description'))return;
+    if(seen.has(element))return;seen.add(element);if(initialLoader&&element.closest('.home-hero'))return;if(mobile&&element.classList.contains('home-hero-description'))return;
     const delay=Math.min(index%4,3)*(mobile?.045:.075);
     const isPhoto=element.matches('.journey-photos figure');const isWord=element.matches('.journey-word,.review-word,.review-star');const start=isPhoto?`translateX(${index%2?30:-30}px) scale(.97)`:`translateY(${isWord?10:mobile?20:32}px)`;const anim=animate(element,{opacity:[isWord?.65:.8,1],transform:[start,'translate(0px,0px) scale(1)']},{duration:isWord?.45:.65,delay,ease:easing});
     activeAnimations.push(anim);
@@ -30,7 +31,7 @@ export function HomeMotion(){
    scan();mutations=new MutationObserver(scan);mutations.observe(root,{childList:true,subtree:true});
   };
   const start=()=>{if(fallback)clearTimeout(fallback);window.removeEventListener('caternest-site-loader-end',start);void run()};
-  if(document.documentElement.classList.contains('site-loader-running')){window.addEventListener('caternest-site-loader-end',start,{once:true});fallback=setTimeout(start,4100)}else start();
+  if(document.documentElement.classList.contains('site-loader-running')){window.addEventListener('caternest-site-loader-end',start,{once:true});fallback=setTimeout(start,8500)}else start();
   if(!mobile){void import('lenis').then(({default:Lenis})=>{if(disposed||preference.matches)return;const lenis=new Lenis({autoRaf:true,smoothWheel:true,lerp:.13,prevent:node=>Boolean(node.closest('[data-lenis-prevent]'))});stopSmooth=()=>lenis.destroy()})}
   const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
   const onMove=(event:PointerEvent)=>{if(!fine.matches||preference.matches||!root)return;const magnetic=(event.target as Element).closest<HTMLElement>('.journey-buttons .home-button');if(magnetic){const box=magnetic.getBoundingClientRect();magnetic.style.transform=`translate(${((event.clientX-box.left)/box.width-.5)*6}px,${((event.clientY-box.top)/box.height-.5)*6}px)`}const target=(event.target as Element).closest<HTMLElement>('.home-package,.home-step,.home-reason,.journey-package,.journey-service');if(!target)return;const rect=target.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;target.style.setProperty('--tilt-x',`${(0.5-y)*12}deg`);target.style.setProperty('--tilt-y',`${(x-.5)*12}deg`);target.style.setProperty('--glow-x',`${x*100}%`);target.style.setProperty('--glow-y',`${y*100}%`);};
