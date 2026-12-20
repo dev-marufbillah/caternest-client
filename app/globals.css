@@ -561,3 +561,18 @@ body:has(.home-page)>footer.site-footer :is(h2,label){color:#e7c47e}
 /* The shared observer owns scroll reveals; preserve the existing session intro. */
 html:not(.dashboard-intro-running) .dashboard-shell :is(.overview-header,.dashboard-kpi,.dashboard-panel,.workspace-table tbody tr){animation:none}
 .auth-scene-wrap>.mx-auto{animation:none}
+
+/* Hero-only: a crisp cooking scene with readable copy and a reserved SVG stage. */
+.cooking-background.is-hero .cooking-overlay{background:linear-gradient(90deg,rgba(14,26,19,.75) 0%,rgba(14,26,19,.5) 35%,rgba(14,26,19,0) 70%)}
+.home-hero-copy{position:relative;z-index:1;color:#fbf6ec;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.home-hero-copy .home-kicker,.home-hero-copy .home-hero-description,.home-hero-copy .home-scroll,.home-hero-bottom{color:#fbf6ec}
+.home-hero h1{color:#fbf6ec}.home-hero h1 em{color:#f3c16b}
+.home-hero-copy .home-button{text-shadow:none}.home-hero-copy .home-button-outline{color:#fff8e9;border-color:rgba(255,248,233,.8);background:rgba(14,26,19,.25)}
+.home-hero-bottom{text-shadow:0 2px 12px #000}
+.hero-pot-slot{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center;pointer-events:none;isolation:isolate}
+.hero-pot-svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hero-pot-svg [data-animate]{transform-box:fill-box}
+@media(max-width:767px){.home-hero-grid{gap:8px;padding-top:62px;padding-bottom:24px;min-height:0}.hero-pot-slot{width:min(78vw,330px);margin:0 auto}.home-hero-bottom{padding-top:0}.cooking-background.is-hero .cooking-overlay{background:linear-gradient(90deg,rgba(14,26,19,.75) 0%,rgba(14,26,19,.5) 35%,rgba(14,26,19,0) 70%)}}
+/* Keep the mobile progress rail clear of the fixed assistant button. */
+@media(max-width:767px){.cook-progress{right:88px;bottom:12px}.cook-progress-labels{font-size:clamp(6px,1.7vw,7px)}}
+.cooking-background.is-hero .cooking-layer.is-active{filter:brightness(1.13) saturate(1.14)}
