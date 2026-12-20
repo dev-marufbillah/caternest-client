@@ -11,7 +11,7 @@ CaterNest is a catering marketplace and booking dashboard connecting customers w
 ## Features and role flows
 
 - Public: responsive home, search/category/price filters, sorting and pagination, package details, About, Contact, login/register and a custom 404.
-- Customer: request a booking, check status, pay confirmed or later eligible bookings in the ShurjoPay sandbox, view payments and printable records, submit one review after completion and payment, manage profile and notifications.
+- Customer: request a booking, check status, pay confirmed or later eligible bookings in the Stripe test mode, view payments and printable records, submit one review after completion and payment, manage profile and notifications.
 - Manager: maintain own packages, handle booking transitions and view own payment records.
 - Admin: manage users/roles and categories, oversee bookings and payments, manually flag bookings for review, and see overview charts.
 - UI: role-scoped dashboards, accessible reduced-motion fallback, a one-per-tab-session loader, navigation and scroll reveal. CaterNest Assistant sends requests to the server; the Gemini key is never shipped to the browser.
@@ -40,7 +40,7 @@ Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in
 
 ## Known limitations
 
-- The ShurjoPay shared sandbox is not a real-money payment integration. Server-side provider verification is required; an uncertain attempt remains locked for manual reconciliation. Provider-originated IPN delivery has not been verified.
+- Stripe test mode transfers no real money. During migration the server can temporarily switch back to the previous sandbox gateway for rollback. The server verifies the Stripe session; an uncertain attempt remains locked for reconciliation. The optional webhook requires a signing secret. Test conversion: BDT 120 = USD 1, rounded to the nearest US cent; minimum USD 0.50. Success card: `4242 4242 4242 4242`; decline: `4000 0000 0000 0002` (future expiry and any CVC).
 - Google OAuth requires correctly configured Google Cloud origins and redirect URI and a real user to approve interactive login. The full Google login has not been independently verified.
 - Serverless in-memory rate limiting is per instance, not a shared production abuse-control solution. The server repository includes a 15-minute GitHub Actions health check; schedules can be delayed and do not prevent Vercel cold starts. Configure independent alerts if uptime matters. The live services run on Vercel, not Render.
 - Stock photographs and videos are illustrative and do not imply a partner endorsement. Contact details, office location, newsletter and official social accounts are not published. Verify AI suggestions and package availability.
