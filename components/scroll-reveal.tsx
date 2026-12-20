@@ -33,7 +33,7 @@ export function useScrollReveal(){useEffect(()=>{
   let removed=false;const cleanup=()=>{if(removed)return;removed=true;cleanups.delete(cleanup);window.removeEventListener('scroll',cleanup,true);window.removeEventListener('resize',cleanup);headingAnim.cancel();layer.remove()};cleanups.add(cleanup);window.addEventListener('scroll',cleanup,{capture:true,passive:true,once:true});window.addEventListener('resize',cleanup,{once:true});later(cleanup,850);return true;
  };
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const el=entry.target as HTMLElement;observer.unobserve(el);if(seen.has(el))continue;seen.add(el);if(!el.isConnected||el.getBoundingClientRect().bottom<0||el.getClientRects().length===0)continue;
-  if(initialHero?.contains(el))continue;
+  if(initialHero?.contains(el)||el.closest('.home-hero'))continue;
   const reduceMobile=matchMedia('(max-width:767px), (pointer:coarse)').matches;const siblings=el.parentElement?Array.from(el.parentElement.children).filter(x=>x.matches(cards)||x.matches('.footer-column')||x.matches('.info-actions>a,.home-actions>a,.journey-buttons>a')):[];const index=Math.max(0,siblings.indexOf(el));const delay=Math.min(index,4)*100;
   el.dataset.revealed='true';
   if(el.matches(headings)){if(!words(el))animate(el,[{opacity:0,clipPath:'inset(0 100% 0 0)',transform:'translateY(12px)'},{opacity:1,clipPath:'inset(0 0% 0 0)',transform:'translateY(0)'}],{duration:700,easing});continue}
