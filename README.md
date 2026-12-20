@@ -40,7 +40,7 @@ Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in
 
 ## Known limitations
 
-- Stripe test mode transfers no real money. During migration the server can temporarily switch back to the previous sandbox gateway for rollback. The server verifies the Stripe session; an uncertain attempt remains locked for reconciliation. The optional webhook requires a signing secret. Test conversion: BDT 120 = USD 1, rounded to the nearest US cent; minimum USD 0.50. Success card: `4242 4242 4242 4242`; decline: `4000 0000 0000 0002` (future expiry and any CVC).
+- Stripe test mode transfers no real money. The server verifies the Stripe session; an uncertain attempt remains locked for reconciliation. The optional webhook requires a signing secret. Test conversion: BDT 120 = USD 1, rounded to the nearest US cent; minimum USD 0.50. Success card: `4242 4242 4242 4242`; decline: `4000 0000 0000 0002` (future expiry and any CVC).
 - Google OAuth requires correctly configured Google Cloud origins and redirect URI and a real user to approve interactive login. The full Google login has not been independently verified.
 - Serverless in-memory rate limiting is per instance, not a shared production abuse-control solution. The server repository includes a 15-minute GitHub Actions health check; schedules can be delayed and do not prevent Vercel cold starts. Configure independent alerts if uptime matters. The live services run on Vercel, not Render.
 - Stock photographs and videos are illustrative and do not imply a partner endorsement. Contact details, office location, newsletter and official social accounts are not published. Verify AI suggestions and package availability.
