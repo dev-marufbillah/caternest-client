@@ -4,6 +4,7 @@ import {usePathname,useRouter} from 'next/navigation';
 import Link from 'next/link';
 import {Menu,X,ChevronDown,UserRound} from 'lucide-react';
 import {Logo} from './logo';
+import {useScrollHeader} from './use-scroll-header';
 import {Notifications} from './notifications';
 import {authClient} from '../lib/auth';
 import {prefetchDashboard,clearDashboardCache} from '../lib/dashboard-cache';
@@ -14,6 +15,7 @@ export function Header(){
  const {data:session,isPending}=authClient.useSession();const user=session?.user as User|undefined;const role=user?.role||'customer';const dashboard=['customer','manager','admin'].includes(role)?`/dashboard/${role}`:'/dashboard/customer';const router=useRouter();const pathname=usePathname();const [mobileOpen,setMobileOpen]=useState(false),[compact,setCompact]=useState(false);const header=useRef<HTMLElement>(null);const toggle=useRef<HTMLButtonElement>(null);
  useEffect(()=>{let last=window.scrollY,frame=0;const update=()=>{frame=0;const now=window.scrollY;if(now<45)setCompact(false);else if(Math.abs(now-last)>4)setCompact(now>last);last=now};const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};window.addEventListener('scroll',onScroll,{passive:true});return()=>{window.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame)}},[]);
  useEffect(()=>{const onKey=(event:KeyboardEvent)=>{if(event.key!=='Escape')return;const open=header.current?.querySelector<HTMLDetailsElement>('details[open]');if(open){open.open=false;(open.querySelector('summary') as HTMLElement|null)?.focus()}else if(mobileOpen){setMobileOpen(false);toggle.current?.focus()}};const outside=(event:PointerEvent)=>{if(!header.current?.contains(event.target as Node))setMobileOpen(false);header.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(d=>{if(!d.contains(event.target as Node))d.open=false})};document.addEventListener('keydown',onKey);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',onKey);document.removeEventListener('pointerdown',outside)}},[mobileOpen]);
+ useScrollHeader(header,mobileOpen);
  const userId=user?.id;useEffect(()=>{if(userId)prefetchDashboard({id:userId,role})},[userId,role]);const prefetch=()=>{if(user)prefetchDashboard(user)};
  async function logout(){clearDashboardCache();await authClient.signOut();setMobileOpen(false);header.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(d=>{d.open=false});router.push('/');router.refresh()}
  const close=()=>setMobileOpen(false);
