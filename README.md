@@ -46,6 +46,10 @@ Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in
 - Stock photographs and videos are illustrative and do not imply a partner endorsement. Contact details, office location, newsletter and official social accounts are not published. Verify AI suggestions and package availability.
 - The admin account and passwords are configured outside Git. Do not put credentials into a README, issue, screenshot, or public repository. Rotate any credential that has been exposed.
 
+## Code and dependency licences
+
+The package metadata declares ISC for this project, but this repository does not currently include a project licence file. The repository owner should confirm the intended licence and provide its text before relying on a licence grant. Third-party dependencies have their own licences; the Stripe SDK is used by the separate server, and Stripe service use is subject to Stripe's terms. Media and font licences are documented below.
+
 ## Media sources and licences
 
 All video is muted. Responsive clients use static posters for mobile, reduced-motion and constrained connections. The video asset total is approximately 13 MiB at this revision; see the items below. Pexels images/videos are illustrative and subject to the linked licence. Font licence files are included in `public/fonts/`.
