@@ -48,7 +48,7 @@ Set server-side MongoDB, authentication, Google, Gemini and sandbox variables in
 
 ## Code and dependency licences
 
-The package metadata declares ISC for this project, but this repository does not currently include a project licence file. The repository owner should confirm the intended licence and provide its text before relying on a licence grant. Third-party dependencies have their own licences; the Stripe SDK is used by the separate server, and Stripe service use is subject to Stripe's terms. Media and font licences are documented below.
+Project code is licensed under the MIT License; see `LICENSE`. This does not replace the separate licences and terms applicable to third-party dependencies and media. Third-party dependencies have their own licences; the Stripe SDK is used by the separate server, and Stripe service use is subject to Stripe's terms. Media and font licences are documented below.
 
 ## Media sources and licences
 
